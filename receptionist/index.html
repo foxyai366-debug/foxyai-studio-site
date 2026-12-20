@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'; frame-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'">
+  <title>24/7 AI Receptionist Demo | Foxy AI</title>
+  <meta name="description" content="Try an after-hours call with Maren, see a sample handoff and compare proposed plans for remote AI receptionist setup and management.">
+  <link rel="icon" href="fox.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="desk.css">
+  <script defer src="desk.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="sound" viewBox="0 0 32 24"><path d="M2 11v2M7 7v10m5-15v20M17 6v12m5-14v16m5-12v8m4-5v2"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 5l14 14M7 19h12V7"/></symbol>
+    <symbol id="receiver" viewBox="0 0 24 24"><path d="M4 3h5l2 6-3 2q2 4 5 5l2-3 6 2v5q0 1-2 1C10 21 3 14 3 5q0-2 1-2Z"/></symbol>
+    <symbol id="again" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></symbol>
+  </svg>
+
+  <header class="wrap masthead">
+    <a class="brand" href="/"><img src="fox.svg" width="43" height="43" alt="">Foxy AI</a>
+    <nav aria-label="Main">
+      <a href="#demo">Call demo</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#consent">Consent notice</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="headline">
+      <div>
+        <p class="eyebrow"><svg aria-hidden="true"><use href="#sound"/></svg>24/7 AI Receptionist</p>
+        <h1 id="headline">After hours, <em>who answers?</em></h1>
+        <p class="lead">Give callers an answer tonight and your team a clear message in the morning. Foxy AI sets up and manages your AI receptionist remotely.</p>
+        <div class="actions">
+          <a class="button pilot-button" href="https://square.link/u/195npmyQ" target="_blank" rel="noopener noreferrer">Start $249 Pilot <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="link" href="#demo">Try the written demo</a>
+          <a class="link" href="/demo/">Open the interactive demo</a>
+        </div>
+        <p class="desk-status"><svg aria-hidden="true"><use href="#receiver"/></svg>Phone desk launching shortly</p>
+      </div>
+      <img class="scene" src="night-desk.svg" width="620" height="510" alt="An orange rotary phone rings beside a closed sign in a moonlit shop.">
+    </section>
+
+    <section class="night" id="demo" aria-labelledby="demo-title">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow"><svg aria-hidden="true"><use href="#sound"/></svg>Written demo</p>
+          <h2 id="demo-title">A call at <em>8:42 p.m.</em></h2>
+          <p class="intro">The repair shop closed at six. Play the caller. Which questions can Maren answer from the shop’s script, and which need a person?</p>
+          <p class="privacy">Fictional example. No calls, microphone, recordings or messages. Your choices stay on this page.</p>
+          <a class="link" href="#consent">Read the consent notice</a>
+        </div>
+
+        <div id="demo-embed" data-mode="written" aria-label="Sample conversation" role="region">
+          <div class="identity">
+            <span class="avatar"><svg aria-hidden="true"><use href="#sound"/></svg></span>
+            <div><strong>Maren</strong><span>AI receptionist</span></div>
+          </div>
+          <div id="example">
+            <p><strong>Sample conversation</strong></p>
+            <p class="line">“I’m Maren, the shop’s AI receptionist. How can I help?”</p>
+            <p><strong>Caller</strong> &nbsp; Can I pick up my order tonight?</p>
+            <p><strong>Maren</strong> &nbsp; We closed at six. The repair team needs to check if it’s ready. May I leave a note for them?</p>
+            <p><strong>Caller</strong> &nbsp; Yes, please.</p>
+            <p><strong>Maren</strong> &nbsp; May someone call you back?</p>
+            <p><strong>Caller</strong> &nbsp; No, just the note.</p>
+            <p class="note">Sample note for the repair team<br>Check whether the order is ready. Pickup unconfirmed. Caller declined a callback.</p>
+          </div>
+          <div id="conversation" hidden>
+            <div id="turn" role="group" tabindex="-1" aria-labelledby="reply" aria-describedby="note">
+              <p id="caller" hidden></p>
+              <p class="line" id="reply"></p>
+              <p class="note" id="note" hidden></p>
+            </div>
+            <div id="options" role="group" aria-label="Choose a sample reply"></div>
+            <div id="controls" hidden>
+              <button id="back" type="button"><span aria-hidden="true">←</span> Back</button>
+              <button id="reset" type="button"><svg aria-hidden="true"><use href="#again"/></svg>Start over</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="pricing" aria-labelledby="pricing-title">
+      <p class="eyebrow">Remote setup &amp; management</p>
+      <h2 id="pricing-title">Start with <em>one line.</em></h2>
+      <p class="intro">Try a pilot for one location before deciding on monthly coverage. Each plan offers 24/7 AI answering. People take over during the hours you set.</p>
+      <table>
+        <caption>Pricing in USD per location</caption>
+        <thead><tr><th scope="col">Plan &amp; price</th><th scope="col">Coverage</th></tr></thead>
+        <tbody>
+          <tr>
+            <th scope="row"><div class="plan"><span>Pilot</span><span class="price">$249 <small>once</small></span></div></th>
+            <td><strong>14 days after testing and approval</strong>One business line, a custom greeting, up to ten approved answers, routing and fallback tests, and a closing report. Agree on a usage cap before starting. No automatic renewal.</td>
+          </tr>
+          <tr>
+            <th scope="row"><div class="plan"><span>Starter</span><span class="price">$297<small>/mo</small></span></div></th>
+            <td><strong>250 minutes per month</strong>AI answering, messages, call summaries and one monthly script or FAQ update.</td>
+          </tr>
+          <tr>
+            <th scope="row"><div class="plan"><span>Growth</span><span class="price">$497<small>/mo</small></span></div></th>
+            <td><strong>1,000 minutes per month</strong>Starter plus calendar booking, warm transfers, text follow-up with consent and two script or FAQ updates per month in total.</td>
+          </tr>
+          <tr>
+            <th scope="row"><div class="plan"><span>Managed</span><span class="price">$797<small>/mo</small></span></div></th>
+            <td><strong>2,000 minutes per month</strong>Growth plus English and Spanish answering, custom intake, handoff to your customer management system and a weekly summary.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="actions pilot-actions">
+        <a class="button pilot-button" href="https://square.link/u/195npmyQ" target="_blank" rel="noopener noreferrer">Start $249 Pilot <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="link" href="/demo/">Try the interactive Maren demo</a>
+      </div>
+      <div class="questions">
+        <details>
+          <summary>Which plan fits my calls?</summary>
+          <p>At 80 calls averaging three minutes, you’d use about 240 minutes a month. Starter could fit if a message is enough. If callers need a warm transfer, consider Growth even at that volume. For more than 2,000 minutes, ask for a written estimate.</p>
+        </details>
+        <details>
+          <summary>What happens after the pilot?</summary>
+          <p>Review the report together. Unless you agree in writing to continue, the pilot ends and the original routing returns. Monthly plans would be prepaid with 30 days’ notice to cancel. Confirm any pilot credit, extra costs, usage limits and backup routing in writing first.</p>
+        </details>
+        <details>
+          <summary>What if the calendar or transfer fails?</summary>
+          <p>We would test each connection before activation. If a time can’t be verified, it stays a preference. If staff can’t take a transfer, Maren explains the next staffed hours and asks before taking a message. If delivery is uncertain, the caller hears the backup option.</p>
+        </details>
+        <details>
+          <summary>How would payment work?</summary>
+          <p>The $249 pilot is paid securely through Square checkout using the “Start $249 Pilot” button. Monthly plans are arranged after your pilot, and other invoice options can be discussed in writing.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="consent" class="paper" aria-labelledby="consent-title">
+      <div class="wrap section split">
+        <div>
+          <p class="eyebrow"><svg aria-hidden="true"><use href="#lock"/></svg>Consent notice</p>
+          <h2 id="consent-title">The caller <em>chooses.</em></h2>
+          <p class="intro">Trying this demo gives no permission to contact you. It uses scripted replies, takes no personal details and saves no transcript.</p>
+          <a class="link" href="#demo">Return to the demo ↑</a>
+        </div>
+        <div class="terms">
+          <h3>Before a real call</h3>
+          <p>These are proposed safeguards. Maren would identify itself as AI first. Callers could ask for a person at any time or check hours without sharing contact details.</p>
+          <h3>Separate choices</h3>
+          <p>Saving a note, a human callback and text updates each need a separate yes. Silence or a missed call gives no permission. Callers can decline or withdraw. For an opted-in text thread, reply STOP to end texts or HELP for help.</p>
+          <h3>What stays private</h3>
+          <p>Recording and transcript storage would stay off by default. Either would require advance notice and separate permission. Agree on staff access and deletion dates before activation. Leave payment, medical and other sensitive details out of messages.</p>
+          <p>For emergencies, contact local emergency services immediately. This desk cannot dispatch help.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section next" aria-labelledby="next-title">
+      <div>
+        <h2 id="next-title">What would <em>your</em> callers ask?</h2>
+        <p class="intro">Bring one fictional question, your hours and the role that should handle exceptions.</p>
+      </div>
+      <details>
+        <summary>Preview a walkthrough request</summary>
+        <p>“Could you show how Maren would handle an order question after closing? Our repair team opens at nine. Only that team can confirm pickup.”</p>
+        <p>Sample request only. Nothing is sent.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div>
+      <a class="brand" href="/"><img src="fox.svg" width="34" height="34" alt="">Foxy AI</a>
+      <p>foxyai.studio · Springfield, Missouri</p>
+    </div>
+    <div>
+      <p>Maren is a Foxy AI assistant role. Foxy AI is an AI-assisted service.</p>
+      <p><a class="link" href="/demo/">Interactive demo</a> · <a class="link" href="/">All Foxy AI services</a></p>
+    </div>
+    <a class="link" href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

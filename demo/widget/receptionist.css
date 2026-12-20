@@ -1,0 +1,143 @@
+:host {
+  display: block;
+  min-width: 0;
+  color-scheme: light;
+}
+:host([floating]) {
+  position: fixed;
+  z-index: 1000;
+  inset: auto max(.75rem, env(safe-area-inset-right)) max(.75rem, env(safe-area-inset-bottom)) auto;
+  width: min(26rem, 100% - 1.5rem);
+  pointer-events: none;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+#panel, #launcher {
+  font: 1rem/1.48 "Avenir Next", "Segoe UI", Arial, sans-serif;
+  text-align: left;
+  letter-spacing: normal;
+  text-transform: none;
+  overflow-wrap: anywhere;
+  border-radius: 1.65rem;
+  box-shadow: 0 18px 48px -17px #19372938, 0 3px 9px #1937290d;
+}
+#panel {
+  color: #192921;
+  background: white;
+  border: 1px solid #d7ded5;
+  overflow: hidden;
+  container-type: inline-size;
+}
+:host([floating]) #panel {
+  display: flex;
+  flex-direction: column;
+  width: min(26rem, 100%);
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem - env(safe-area-inset-bottom));
+}
+:host([floating]) #panel, #launcher { pointer-events: auto }
+p, dl, dd, h2 { margin: 0 }
+svg {
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+#bar, #tools, #privacy, #guide, button {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+button {
+  font: 600 .9rem/1.38 "Avenir Next", "Segoe UI", Arial, sans-serif;
+  text-align: left;
+  cursor: pointer;
+  color: #305344;
+  border: 0;
+  border-radius: .65rem;
+  background: transparent;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .45rem;
+  overflow-wrap: anywhere;
+}
+button:hover { background: #edf4ed }
+button:focus-visible, #prompt:focus-visible { outline: 3px solid #ad461e; outline-offset: 2px }
+#launcher {
+  margin-left: auto;
+  padding: .9rem 1.3rem;
+  font-weight: 600;
+  color: white;
+  background: #203f34;
+}
+#launcher:hover { background: #345945 }
+#bar {
+  flex-wrap: wrap;
+  padding: 1.15rem 1.35rem;
+  background: #203f34;
+  color: white;
+}
+#bar img { border-radius: 50%; margin-right: .25rem; background: ivory }
+#bar button { color: white; font-size: .84rem }
+#bar button:hover { background: #ffffff20 }
+#bar button:focus-visible { outline-color: #ffd0ac }
+#close { width: 44px; justify-content: center }
+#identity { flex: 1 1 7rem }
+#identity strong { display: block; font-size: 1.2rem; line-height: 1.3 }
+#identity span { font-size: .82rem; color: #e4eee6 }
+#content { padding: 1.1rem 1.45rem 1rem }
+:host([floating]) #content { overflow: auto; overscroll-behavior: contain }
+#privacy { color: #51655a; justify-content: center; font-size: .8rem; margin-bottom: 1rem }
+#prompt { border-radius: .85rem; scroll-margin: .5rem }
+#caller, #message { padding: .8rem 1rem; border-radius: 1rem }
+#message { background: #f1f4ed; border-bottom-left-radius: .22rem; font-size: 1.03rem }
+#caller {
+  width: fit-content;
+  margin: 0 0 .75rem auto;
+  background: #ffebdb;
+  border-bottom-right-radius: .22rem;
+}
+#guide { justify-content: space-between; margin: .75rem 0 .35rem; min-height: 2.25rem }
+h2, dt {
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .105em;
+  color: #536659;
+}
+#choices { display: grid; gap: .55rem }
+#choices button {
+  width: 100%;
+  padding: .85rem 1rem;
+  font-size: .97rem;
+  color: #203f34;
+  border: 1px solid #cfd9d1;
+  border-radius: .9rem;
+  gap: .8rem;
+}
+#choices button:hover { border-color: #587866; background: #f5f8f1 }
+#choices svg:first-child { color: #a34219; width: 1.32rem; height: 1.32rem }
+#choices svg:last-child { margin-left: auto; color: #587365 }
+#tools { flex-wrap: wrap; justify-content: space-evenly; margin: .6rem 0 .35rem }
+#tools button { font-size: .86rem }
+#note { background: #fff7e9; border-radius: 1rem; margin-top: .75rem; padding: 1rem }
+dd + dt { margin-top: .65rem }
+#disclosure { color: #58695f; text-align: center; font-size: .78rem; border-top: 1px solid #e1e7df; padding-top: .85rem }
+#list { list-style: none; padding: 0 }
+li { padding: .65rem .1rem; border-top: 1px solid #e1e7df }
+@container (max-width: 24rem) {
+  #content, #bar { padding: .85rem }
+  #bar { gap: .25rem }
+  #bar img { width: 42px; height: 42px }
+  #reset { justify-content: center; width: 44px }
+  #reset span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  #tools { gap: 0 }
+}
+@media (max-height: 30rem) {
+  :host([floating]) #panel { display: block; overflow: auto; overscroll-behavior: contain }
+  :host([floating]) #content { overflow: visible }
+}

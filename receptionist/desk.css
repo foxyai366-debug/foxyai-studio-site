@@ -1,0 +1,293 @@
+:root {
+  --paper: #fcf8ef;
+  --ink: #102f2c;
+  --muted: #435e56;
+  --clay: #ad3915;
+  --peach: #ffbc87;
+  --line: #c2cdc2;
+  --mint: #e2efe3;
+  --display: Georgia, "Times New Roman", serif;
+  --space: clamp(3.4rem, 6vw, 6rem);
+  font: 100%/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, h3, p { margin: 0 }
+body { overflow-wrap: anywhere }
+a { color: inherit; text-decoration: none }
+button, summary { cursor: pointer; font: inherit; color: inherit }
+button { border: 0; background: none; padding: 0 }
+a, button, summary { touch-action: manipulation }
+:focus-visible { outline: 3px solid #066bb5; outline-offset: 4px }
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  padding: .7rem 1.2rem;
+  background: white;
+  transform: translateY(-180%);
+}
+.skip:focus { transform: none }
+.symbols { position: absolute; width: 0; height: 0 }
+svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.wrap { width: min(89%, 74rem); margin-inline: auto }
+.section, .night { padding-block: var(--space) }
+h1, h2, .line, .price {
+  font: 400 clamp(2.5rem, 4.25vw, 3.625rem)/1.07 var(--display);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(3.25rem, 6.45vw, 5.65rem); line-height: 1.015 }
+em { color: var(--clay) }
+h1 em { display: block }
+h3 { font-size: 1.18rem; line-height: 1.25; letter-spacing: -.025em }
+.eyebrow, .brand, .private, nav, .masthead, .actions, .desk-status, .identity, #controls,
+#controls button, summary, footer, .plan { display: flex; align-items: center }
+.eyebrow {
+  color: var(--clay);
+  gap: .65rem;
+  font-size: .8rem;
+  line-height: 1.4;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: .135em;
+  margin-bottom: 1.15rem;
+}
+.eyebrow svg, .avatar svg { width: 2rem; height: 1.5rem; stroke-width: 2.5 }
+.lead, .intro {
+  color: var(--muted);
+  margin-top: 1.35rem;
+  max-width: 54ch;
+  font-size: clamp(1.1rem, 1.44vw, 1.3rem);
+  line-height: 1.5;
+}
+.link {
+  display: inline-block;
+  font-weight: 600;
+  padding-block: .65rem;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .32em;
+}
+.link:hover { color: var(--clay); text-decoration-thickness: 2px }
+
+/* Masthead and night desk illustration */
+.masthead {
+  padding-block: 1.2rem;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.brand { gap: .55rem; font-size: 1.65rem; font-weight: 750; letter-spacing: -.065em }
+nav { gap: clamp(1.45rem, 3.3vw, 3.25rem); font-size: .98rem; font-weight: 550 }
+nav a { padding: .7rem 0 }
+nav a:hover { color: var(--clay); text-decoration: underline; text-underline-offset: .35em }
+.private, .desk-status { color: var(--muted); gap: .5rem; font-size: .91rem }
+.private { padding: .45rem .8rem; border-radius: 2rem; font-weight: 550; background: var(--mint) }
+.hero, .split, .next {
+  display: grid;
+  grid-template-columns: minmax(0, .97fr) minmax(0, 1.03fr);
+  align-items: center;
+  gap: 4%;
+}
+.hero { padding-block: clamp(3rem, 4.8vw, 5rem) }
+.lead { max-width: 41ch }
+.scene { width: 100%; max-width: 39rem; height: auto; display: block; justify-self: center }
+.actions { gap: .45rem 1.7rem; margin: 1.9rem 0 1.05rem; flex-wrap: wrap }
+.button, .next summary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  color: white;
+  background: var(--clay);
+  border-radius: 2rem;
+  padding: .97rem 1.5rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.button svg { width: 1.3rem; height: 1.3rem; stroke-width: 2.3 }
+.button:hover, .next summary:hover { background: #852b0f }
+
+/* Scripted phone call */
+.night { background: var(--ink); color: var(--paper) }
+.split { grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: 8% }
+.night em, .night .eyebrow, .night .link:hover { color: var(--peach) }
+.night .intro { color: #e5eee7 }
+.night .link:focus-visible { outline-color: var(--peach) }
+.privacy { margin-top: 1.6rem; color: #bdd4c8; max-width: 40ch }
+#demo-embed {
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 1.45rem;
+  padding: clamp(1.3rem, 2.55vw, 2.35rem);
+  box-shadow: 0 .7rem 0 #081f1d;
+}
+.identity { gap: .875rem; padding-bottom: 1rem; border-bottom: 1px solid var(--line) }
+.identity strong { display: block; font-size: 1.16rem; line-height: 1.25 }
+.identity div span, #caller { color: var(--muted); font-size: .93rem }
+.avatar {
+  width: 2.85rem;
+  height: 2.85rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--clay);
+  background: #ffdfc5;
+  border-radius: 50%;
+}
+.avatar svg { width: 1.65rem }
+.line { font-size: clamp(1.45rem, 2vw, 1.9rem); line-height: 1.24; letter-spacing: -.028em; text-wrap: pretty }
+#turn, #example { margin-top: 1.3rem; scroll-margin-top: 2rem }
+#turn:focus-visible { outline-offset: 6px }
+#caller { margin-bottom: .65rem }
+#example p + p, .note { margin-top: 1rem }
+.note { padding: .95rem 1.1rem; border-left: 3px solid #277155; background: var(--mint) }
+#options { display: grid; gap: .55rem }
+#options:not(:empty) { margin-top: 1.45rem }
+#options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  line-height: 1.4;
+  font-weight: 550;
+  background: #fffdf8;
+  border: 1px solid #75887c;
+  border-radius: .75rem;
+  min-height: 3.1rem;
+  padding: .78rem 1rem;
+}
+#options button::after, summary::after {
+  content: "";
+  flex: none;
+  width: .5rem;
+  height: .5rem;
+  transform: rotate(45deg);
+  border-top: 2px solid;
+  border-right: 2px solid;
+}
+#options button::after { color: var(--clay) }
+#options button:hover { background: #ffead5; border-color: var(--clay) }
+#controls { margin-top: 1rem; justify-content: space-between; flex-wrap: wrap; gap: .5rem }
+#controls button { min-height: 2.8rem; gap: .5rem; color: var(--muted); font-weight: 600 }
+#controls button:hover { color: var(--clay); text-decoration: underline }
+
+/* Two semantic columns keep both price and scope visible at phone widths. */
+table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 2rem; text-align: left }
+caption { text-align: left; padding-bottom: 1rem; font-weight: 600; color: var(--clay) }
+thead { background: var(--ink); color: white }
+thead th { font-size: .94rem; padding: .85rem 1.5rem }
+thead th:first-child { width: 38%; border-radius: .75rem 0 0 0 }
+thead th:last-child { border-radius: 0 .75rem 0 0 }
+tbody tr { border-bottom: 1px solid var(--line) }
+tbody tr:first-child { background: var(--mint) }
+tbody th, td { vertical-align: top; padding: 1.45rem 1.5rem }
+td { color: var(--muted) }
+td strong { display: block; color: var(--ink); margin-bottom: .25rem }
+.plan { justify-content: space-between; gap: .25rem 1rem; flex-wrap: wrap; font-size: 1.2rem }
+.price { font-size: 1.95rem; color: var(--clay); font-variant-numeric: lining-nums tabular-nums }
+.price small { color: var(--muted); font: 500 .9rem/1.3 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: normal }
+.questions { margin: 2.25rem 0 0 auto; width: min(100%, 49rem) }
+.questions details { border-bottom: 1px solid var(--line) }
+summary { list-style: none; justify-content: space-between; gap: 1.2rem; font-weight: 600; padding: 1.05rem .35rem 1.05rem 0 }
+summary::-webkit-details-marker { display: none }
+summary::after { transform: rotate(135deg); margin: 0 .2rem .25rem 0 }
+details[open] summary::after { transform: rotate(-45deg); margin-block: .25rem 0 }
+.questions summary:hover { color: var(--clay) }
+details p { margin-bottom: 1.25rem; color: var(--muted); max-width: 64ch }
+
+/* Notice and walkthrough */
+.paper { background: var(--mint) }
+.paper .split { align-items: start }
+.paper .link { margin-top: .9rem }
+.terms p { color: var(--muted); margin-top: .5rem }
+.terms h3:not(:first-child), .terms p + p { margin-top: 1.5rem }
+.next { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 6% }
+.next .intro { max-width: 45ch }
+.next details { justify-self: end; max-width: 25rem }
+.next p:first-of-type { margin-top: 1.1rem }
+footer {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.2rem 2rem;
+  border-top: 1px solid var(--line);
+  padding-block: 2rem;
+  font-size: .92rem;
+}
+footer p { color: var(--muted) }
+footer .brand { font-size: 1.38rem; margin-bottom: .5rem }
+
+@media (max-width: 66rem) {
+  .split { gap: 5% }
+  .next { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) }
+  .plan { flex-direction: column; align-items: start }
+  thead th:first-child { width: 30% }
+}
+@media (max-width: 54rem) {
+  .hero, .split, .next { grid-template-columns: minmax(0, 1fr); gap: 2.25rem }
+  .wrap { max-width: 40rem }
+  .hero { padding-block: 2.7rem 2rem }
+  .hero .lead { max-width: 49ch }
+  h1 { font-size: clamp(2.6rem, 13.4vw, 5.35rem) }
+  .scene { max-width: 31rem }
+  .masthead { flex-wrap: wrap; gap: .45rem; padding-block: .95rem .2rem }
+  nav { width: 100%; order: 1; justify-content: space-between; gap: .25rem; flex-wrap: wrap }
+  .next details { justify-self: start }
+  tbody th, td, thead th { padding: 1rem .85rem }
+}
+@media (max-width: 34rem) {
+  .brand { font-size: 1.4rem; gap: .3rem }
+  .brand img { width: 2.15rem; height: auto }
+  .private { font-size: .8rem; padding: .36rem .6rem; gap: .3rem }
+  nav { font-size: .91rem }
+  .actions { gap: .5rem 1.2rem }
+  .button, .next summary { gap: .6rem; padding: .95rem 1.08rem }
+  .actions .link { font-size: .95rem }
+  .intro, .lead { font-size: 1.06rem }
+  #demo-embed { padding: 1.15rem }
+  .plan { font-size: 1rem }
+  .price { font-size: 1.5rem }
+  .price small { display: block; margin-top: .25rem }
+  thead th:first-child { width: 35% }
+  thead th, tbody th, td { padding: 1rem .55rem }
+  td { font-size: .97rem }
+}
+@media (max-width: 23rem) {
+  .actions .button { width: 100% }
+  .actions { justify-content: center }
+  tbody th, td, thead th { padding-inline: .4rem }
+  thead th:first-child { width: 37% }
+}
+@media (forced-colors: active) {
+  .button, .next summary, .private, .note { border: 1px solid }
+}
+@media print {
+  :root { font-size: 10pt; --space: 1.6rem }
+  body, .night, .paper, thead { background: white; color: black }
+  .wrap { width: 100%; max-width: none }
+  .night .eyebrow, .night em, .night .intro, .privacy { color: var(--ink) }
+  .scene, .actions, .link, nav, #conversation, .next, .questions { display: none }
+  #example[hidden] { display: block !important }
+  #demo-embed { box-shadow: none; padding: 1rem }
+  .hero, .split { display: block; padding-block: 1rem }
+  h1, h2 { font-size: 2rem }
+  h1 em { display: inline }
+  tr, .night, .paper { break-inside: avoid }
+}
+
+/* Pilot CTA */
+.pilot-button { box-shadow: 0 3px 0 #6f240c }
+.pilot-actions { margin-top: 2rem }

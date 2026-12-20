@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Try a scripted Foxy AI receptionist conversation. Play a caller, correct a detail and review the draft your team would receive.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Meet Maren · Foxy AI 24/7 Receptionist Demo</title>
+  <link rel="icon" href="fox.svg">
+  <link rel="stylesheet" href="preview.css">
+  <script defer src="widget/receptionist.js"></script>
+  <script defer src="preview.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="fox.svg" width="40" height="40" alt="">Foxy AI</a>
+    <div class="views" role="group" aria-label="Widget placement" hidden>
+      <button type="button" aria-pressed="true" id="inline">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M14 4v16"></path></svg>Inline
+      </button>
+      <button type="button" aria-pressed="false" id="floating">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v3"></path><rect x="12" y="13" width="10" height="8" rx="2"></rect></svg>Floating
+      </button>
+    </div>
+  </header>
+  <main>
+    <section aria-label="About this demo">
+      <p class="eyebrow">
+        <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M2 10v4m5-9v14M12 2v20m5-15v10m5-13v16m5-11v6"></path></svg>
+        24/7 AI receptionist
+      </p>
+      <h1>Meet <em>Maren<span>.</span></em></h1>
+      <p class="lead">Play the caller. Try changing a deadline to a callback and see exactly what lands in the team’s draft.</p>
+      <div class="pilot-cta">
+        <a class="pilot-button" href="https://square.link/u/195npmyQ" target="_blank" rel="noopener noreferrer">Start $249 Pilot</a>
+        <a class="pilot-link" href="/receptionist/">See receptionist plans &amp; pricing</a>
+      </div>
+      <img class="scene" src="valley.svg" width="500" height="244" alt="">
+    </section>
+    <foxy-receptionist>This demo needs JavaScript and a browser with Web Components. No calls are placed.</foxy-receptionist>
+  </main>
+  <footer>
+    <span>foxyai.studio <b>·</b> Springfield, Missouri</span>
+    <span>Phone desk launching shortly</span>
+    <a href="/receptionist/">AI receptionist overview</a>
+    <a href="/">All Foxy AI services</a>
+  </footer>
+</body>
+</html>

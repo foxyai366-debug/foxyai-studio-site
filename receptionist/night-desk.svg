@@ -1,0 +1,123 @@
+<svg viewBox="0 0 620 510" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <title>A ringing orange telephone at a closed shop under a crescent moon</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0a3339"/><stop offset=".55" stop-color="#236360"/><stop offset="1" stop-color="#8dc4a9"/>
+    </linearGradient>
+    <linearGradient id="body" x1=".18" x2=".6" y2=".96">
+      <stop stop-color="#ff9a4f"/><stop offset=".53" stop-color="#fc682a"/><stop offset="1" stop-color="#df4016"/>
+    </linearGradient>
+    <linearGradient id="handle" x2=".1" y2=".98">
+      <stop stop-color="#ffb262"/><stop offset=".42" stop-color="#ff7530"/><stop offset="1" stop-color="#dd3b13"/>
+    </linearGradient>
+    <linearGradient id="dial" x2=".25" y2="1">
+      <stop stop-color="#fff7d7"/><stop offset="1" stop-color="#f8cb8b"/>
+    </linearGradient>
+    <clipPath id="arch"><path d="M68 398V254a242 242 0 0 1 484 0v144Z"/></clipPath>
+    <pattern id="lights" width="31" height="40" patternUnits="userSpaceOnUse">
+      <path fill="#6ca397" d="M4 4h7v10H4zm15 20h7v10h-7z"/>
+      <path fill="#f8c274" d="M19 4h7v10h-7z"/>
+    </pattern>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".85" fill="#0f2a30"/>
+    </pattern>
+    <path id="star" d="M0-11Q1-1 8 0 1 1 0 11-1 1-8 0-1-1 0-11" fill="#ffdfa0"/>
+    <g id="hole"><circle r="10" fill="#fff8cf" cy="2"/><circle r="10" fill="#55261d"/><path fill="#9b3721" d="M-9 4A10 10 0 0 1 9 4Q0-4-9 4"/></g>
+    <path id="loop" d="M0 0c6 12 14-7 7-12S0-2 11-1" fill="none"/>
+    <g id="coil"><use xlink:href="#loop"/><use xlink:href="#loop" x="11" y="-1"/><use xlink:href="#loop" x="22" y="-2"/><use xlink:href="#loop" x="33" y="-3"/></g>
+  </defs>
+
+  <!-- Street lights beyond the counter -->
+  <g clip-path="url(#arch)">
+    <path fill="url(#sky)" d="M60 8h500v398H60z"/>
+    <path fill="#b0d5b9" opacity=".14" d="M60 237q17-49 66-44 20-44 68-24 37-45 101 2H118zm281-45q33-26 65-17 27-37 57-26 24-40 81-27l39 70z"/>
+    <g fill="#fff2c2">
+      <path d="M418 56a42 42 0 1 0 37 63 44 44 0 0 1-37-63"/>
+      <circle cx="132" cy="161" r="2"/><circle cx="209" cy="78" r="2"/><circle cx="343" cy="132" r="1.5"/>
+      <circle cx="307" cy="84" r="2"/><circle cx="372" cy="50" r="1.7"/><circle cx="503" cy="183" r="2"/>
+    </g>
+    <use xlink:href="#star" x="275" y="60"/><use xlink:href="#star" x="343" y="74"/>
+    <use xlink:href="#star" x="114" y="199"/><use xlink:href="#star" x="465" y="104"/>
+    <use xlink:href="#star" x="239" y="144"/>
+    <path fill="#377971" d="M60 225h47v13h45v-28h33v34h59v-51h48v83h117v-62h32v24h49v-26h28v-16h46v204H60Z"/>
+    <path fill="#174746" d="M29 263h69v-29h39v15h22v-29h37v52h243v-21h27v-23h46v62h18v-53h29v171H29Z"/>
+    <path fill="url(#lights)" d="M97 240h39v87H97zm68-16h24v63h-24zm309 10h32v105h-32zm57 8h24v71h-24Z"/>
+    <path fill="#102f31" d="M55 343l62-61 64 62v60H55zm347-12 70-46 41 28 23-17 43 32v73H402Z"/>
+    <path stroke="#102f31" stroke-width="4" d="M472 234v-35m-11 6h21m-16 7h12M130 236v-28"/>
+    <path fill="#ffbc70" d="M482 336h10v17h-10z"/>
+    <path fill="url(#dots)" opacity=".34" d="M68 244h484v162H68z"/>
+  </g>
+
+  <!-- Shop sign -->
+  <g transform="translate(181 121) rotate(-10)" stroke="#0f302f" stroke-linejoin="round">
+    <path d="M-47-14 20-61l27 47" fill="none" stroke-width="3"/>
+    <circle cx="20" cy="-61" r="5" fill="#ffda87" stroke-width="2"/>
+    <rect x="-59" y="-23" width="118" height="51" rx="8" fill="#112e2b" stroke-width="4"/>
+    <rect x="-59" y="-26" width="118" height="50" rx="8" fill="#ffdaa0" stroke-width="3"/>
+    <rect x="-54" y="-21" width="108" height="40" rx="5" stroke="#cc642f" fill="none" stroke-width="1.5"/>
+    <path d="M-36-6q0-4-5-4t-5 4V5q0 4 5 4t5-4m6-15V9h9M-12-10q-5 0-5 5v9q0 5 5 5t5-5v-9q0-5-5-5ZM9-6q0-4-5-4-5 0-5 5 0 3 5 5t5 4q0 5-5 5t-5-4M24-10h-9V9h9m-9-10h7m8-9V9h5q6 0 6-6v-7q0-6-6-6Z" fill="none" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Counter, vase and leaves -->
+  <path fill="#badac1" d="M68 381h484l58 42q9 9-13 15-250 63-562 2-31-6-21-16Z"/>
+  <path stroke="#143c35" stroke-width="4" stroke-linecap="round" d="M46 382h529M14 414h113m354 0h120"/>
+  <ellipse cx="319" cy="423" rx="238" ry="25" fill="#5c9780"/>
+  <g stroke="#123b32" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#569972" d="M98 337Q33 307 22 249q66 12 76 88Z"/>
+    <path fill="#86bf88" d="M99 322q-47-82-56-95-13-28 5-38 21-9 29 21t1 27q28 48 21 85Z"/>
+    <path fill="#6bb983" d="M100 338q-12-96 41-122 18 49-41 122Z"/>
+    <path fill="#41865f" d="M104 334q2-52 54-57 0 28-54 57Z"/>
+    <path d="m98 332-52-59m53 59q-15-77-43-123m46 123 25-85" fill="none"/>
+    <path fill="#f1bb78" d="M56 325h91l-13 72q-35 13-66 0Z"/>
+    <path d="M63 343h76l-4 13Z" fill="#c07843" stroke="none"/>
+    <rect x="50" y="323" width="101" height="21" rx="6" fill="#ffda9d"/>
+    <path d="M73 355l5 32" stroke="#ffde9d" stroke-width="6"/>
+  </g>
+
+  <!-- Bakelite telephone -->
+  <g stroke="#341e1a" stroke-width="4" stroke-linejoin="round">
+    <path d="M161 393q0 31 19 37 139 18 273 1 20-4 18-37Z" fill="#182d29"/>
+    <path fill="#a52d14" d="m168 351 48-107 210-6 42 105q15 47 6 66-6 20-161 20-145 0-154-22t9-56Z"/>
+    <path fill="url(#body)" d="m161 368 48-124q4-16 25-16h160q20 0 27 15l41 119q15 38-18 41-125 11-261 1-35-3-22-36Z"/>
+    <path d="M180 366l39-109q6-13 22-13" stroke="#ffbf72" stroke-linecap="round" stroke-width="8" fill="none"/>
+    <path d="M419 266q-70-19-215 4l18-37 182-6Z" fill="#ad2a15" stroke="none"/>
+    <path d="M444 321q20 66 1 76-30 9-120 9l122-3q25-1 18-37Z" fill="url(#dots)" stroke="none"/>
+    <path fill="#f65b20" d="m209 258-5-53q0-18 16-18h12l13 57m132-1 11-56h16q14 1 13 20l-3 49"/>
+  </g>
+  <g transform="translate(314 332) scale(1.1 .85)">
+    <circle cy="3" r="86" fill="#ba3516"/>
+    <circle r="81" fill="#1a3430" stroke="#40211b" stroke-width="4"/>
+    <circle r="74" fill="url(#dial)" stroke="#c99563" stroke-width="3"/>
+    <g>
+      <use xlink:href="#hole" x="56" y="1"/><use xlink:href="#hole" x="48" y="-29"/>
+      <use xlink:href="#hole" x="26" y="-50"/><use xlink:href="#hole" x="-4" y="-56"/>
+      <use xlink:href="#hole" x="-33" y="-46"/><use xlink:href="#hole" x="-52" y="-21"/>
+      <use xlink:href="#hole" x="-55" y="10"/><use xlink:href="#hole" x="-41" y="39"/>
+      <use xlink:href="#hole" x="-14" y="54"/><use xlink:href="#hole" x="17" y="53"/>
+    </g>
+    <circle r="36" fill="#bb3918" stroke="#3a2319" stroke-width="3"/>
+    <circle r="29" fill="#ff793a" stroke="#ffaf61" stroke-width="3"/>
+    <path d="M-18 0h3m5-8V8m7-23v30M4-10v20m7-15V5m6-5h2" fill="none" stroke="#fff0c8" stroke-width="4.5" stroke-linecap="round"/>
+    <path fill="#9fae96" stroke="#162f29" stroke-width="3" d="M74 16 40 32q-8 3-3 10l6 6 37-16Z"/>
+  </g>
+  <!-- Curled handset lead -->
+  <g stroke="#142e2c" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M479 225q77-31 84 34"/>
+    <use xlink:href="#coil" transform="translate(563 259) rotate(90)"/>
+    <use xlink:href="#coil" transform="translate(567 303) rotate(95)"/>
+    <path d="M567 347q-1 20 12 49c23 51-48 68-97 70"/>
+    <use xlink:href="#coil" transform="translate(482 466) rotate(189)"/>
+    <use xlink:href="#coil" transform="translate(438 462) rotate(198)"/>
+    <use xlink:href="#coil" transform="translate(395 451) rotate(201)"/>
+    <path d="M353 439q-54-14-123-7"/>
+  </g>
+  <g transform="rotate(-5 310 195)" stroke="#402018" stroke-width="4" stroke-linejoin="round">
+    <path fill="#a62710" d="M141 220q-5 24 10 34 19 10 76-6 16-7 19-43 60-20 132 2 5 30 20 39 42 18 78 9 16-5 12-31L382 167l-137 3Z"/>
+    <path fill="url(#handle)" d="M140 226q-6-28 6-47 15-21 61-23 17 0 31 3 69-15 143 0 30-11 68 2 32 11 39 49 7 20-11 25-39 8-80-9-13-6-15-31-71-16-140 0-3 26-14 31-47 18-78 11-8-2-10-11Z"/>
+    <path d="M152 214q1-38 56-44m36 2q67-12 132 0m25-3q44-7 65 26" fill="none" stroke="#ffc17a" stroke-width="8" stroke-linecap="round"/>
+    <path d="M141 216q8 10 50-1m224-4q47 16 72 6" fill="none" stroke="#b12d13" stroke-width="3"/>
+  </g>
+  <g stroke="#ffbb56" stroke-linecap="round" stroke-width="6" fill="none">
+    <path d="m284 124-14-23m39 19 2-28m23 31 16-15M483 153l23-16m-15 35 34-7m-28 25 18 3"/>
+  </g>
+</svg>
