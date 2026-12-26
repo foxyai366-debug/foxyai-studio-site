@@ -11,7 +11,6 @@
   // parameters or host data enter the conversation or the draft.
   function buildDialogue() {
     const screens = {};
-    const restricted = "Special Offer / Custom Inquiry Only";
     function screen(id, message, replies = [], note) {
       if (Object.hasOwn(screens, id)) throw new Error("Duplicate screen " + id);
       screens[id] = {message, replies, note};
@@ -109,15 +108,15 @@
       ["Yes, just the edit.", "edit.permission"],
       ["I need someone to fly the drone.", "flight"]
     ]);
-    screen("price", "Ivy handles new inquiries. Your team’s hours, common questions and backup route would help with a quote. I can show a sample inquiry.", [
+    screen("price", "The 14-day pilot costs $249 for one business line. It starts after testing and approval and doesn’t renew automatically. Want to try a sample inquiry?", [
       ["Show me an after-hours example.", "pilot"],
       ["No note, thanks.", "decline"]
     ]);
-    screen("payment", "Payment options include Square Invoice, PayPal Business, Stripe and Crypto USD (Coinbase Business/BitPay). This demo can’t accept payments or payment details.");
-    screen("privacy", "This is a local script. No microphone, live chat or phone connection is active. Restart clears your choices. Phone desk launching shortly.");
-    screen("visit", restricted + ". Visits, on-site scans, shoots and local fulfillment require separate owner review and approval. No pricing or scheduling is available.");
-    screen("flight", restricted + ". Flights require prior owner approval and FAA Part 107 confirmation. No pricing or scheduling is available.");
-    screen("physical", restricted + ". Physical printing and shipping are on hold.");
+    screen("payment", "The pilot button opens Square checkout. Enter payment details only on Square. Your choices here are part of a scripted demo.");
+    screen("privacy", "This scripted demo uses no microphone or phone line. Your choices stay on this page. Restart clears them.");
+    screen("visit", "We work remotely. For a virtual tour, we can finish a scan you provide.");
+    screen("flight", "We work remotely. We can edit drone footage you have the rights to use. We don’t fly or film on location.");
+    screen("physical", "Yes. Physical 3D printing and shipping is quoted case by case. Send your STL file and we will check it and reply with a firm quote.");
 
     // Notes are constructed from the final choice only. Earlier guesses and
     // discarded callback windows cannot leak into a revised draft.

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'self'; style-src 'self'; img-src 'self'; frame-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Prepare a phone scan, upload it privately in Matterport and request remote tour finishing from Foxy AI.">
+  <title>Matterport phone scan guide · Foxy AI</title>
+  <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="gallery.js"></script>
+  <script defer src="upload.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to scan instructions</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="/"><img src="../pilot/fox.svg" width="40" height="40" alt="">Foxy AI</a>
+      <nav aria-label="On this page">
+        <a href="#guide">Scan guide</a>
+        <a href="#upload">Upload demo</a>
+        <a href="#gallery">Gallery</a>
+      </nav>
+      <span class="private">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+        Remote only
+      </span>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <div class="hero">
+      <div>
+        <p class="label">Remote Matterport finishing</p>
+        <h1>Prepare your<br><em>phone scan.</em></h1>
+        <p class="lede">You scan the rooms with Matterport Capture on your phone. Foxy AI checks the walkthrough and finishes your tour remotely.</p>
+        <p class="service"><a href="https://foxyai.studio/#service-8">Explore remote tour finishing · Service 8 →</a></p>
+        <a class="action" href="#upload">Practice the handoff <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <section id="gallery" class="fx-tour" aria-label="Courtyard House gallery" tabindex="-1">
+        <div class="fx-stage">
+          <img class="fx-picture" width="1600" height="900" src="art/court.webp" alt="A low cedar house with a turquoise courtyard pool between pines.">
+          <span class="fx-tag">Illustrated example</span>
+          <div class="fx-caption">
+            <div role="status" aria-atomic="true">
+              <span class="fx-count">01 / 04</span>
+              <span class="fx-room">Courtyard</span>
+            </div>
+            <div class="fx-arrows" hidden>
+              <button type="button" aria-label="Previous view">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7"/></svg>
+              </button>
+              <button type="button" aria-label="Next view">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="fx-strip" role="group" aria-label="Choose a view">
+          <a href="art/court.webp" data-room="Courtyard" aria-label="Courtyard"><img src="art/court.webp" alt="A low cedar house with a turquoise courtyard pool between pines."></a>
+          <a href="art/passage.webp" data-room="Passage" aria-label="Passage"><img src="art/passage.webp" alt="A covered passage with long shadows leading to a glass wall."></a>
+          <a href="art/lounge.webp" data-room="Lounge" aria-label="Lounge"><img src="art/lounge.webp" alt="A globe pendant and round table beside a sofa and tall windows."></a>
+          <a href="art/pool.webp" data-room="Terrace" aria-label="Terrace"><img src="art/pool.webp" alt="The terrace looks across the pool toward the pines."></a>
+        </div>
+      </section>
+    </div>
+
+    <div class="work">
+      <section id="guide" tabindex="-1" aria-labelledby="guide-title">
+        <p class="label">Scan guide</p>
+        <h2 id="guide-title">From phone to tour</h2>
+        <details open>
+          <summary><span>01</span>Prepare the space</summary>
+          <p>Confirm permission to scan, upload privately and have the tour reviewed. Agree on rooms, exclusions and who controls the private Matterport workspace. If access or plan capacity is unclear, pause before scanning.</p>
+          <p>Charge your phone, check storage and clean the lens. Clear people, mail, photos and screens from view. Check mirrors, close excluded rooms and keep lighting consistent.</p>
+        </details>
+        <details>
+          <summary><span>02</span>Scan a connected route</summary>
+          <p>Start at the entry in Matterport Capture. Follow the app prompts and check the first two positions on the map. Move in short steps with overlapping views. Scan both sides of each open doorway.</p>
+          <p>Trace each floor back to the start. Check for missing or doubled rooms, dark corners and reflections before leaving. For a gap, return to the last connected position and check the path again. Skip unsafe areas.</p>
+        </details>
+        <details>
+          <summary><span>03</span>Upload in Matterport</summary>
+          <p>Keep the original project on your phone. With a steady connection, check the agreed private workspace, open the project in Capture and use its upload option. Stop if the destination is wrong or a purchase is requested.</p>
+          <p>Keep sharing restricted. Wait for processing, then check that the tour opens and the agreed reviewer has access. If anything private is visible, stop sharing and flag the room in your existing project thread.</p>
+        </details>
+        <details>
+          <summary><span>04</span>Request remote review</summary>
+          <p>Use your existing private project thread. Include your project code and revision, status, time checked with time zone, room gaps and preferred first view. For example, “PINE v2 · available at 3 pm CT · start in F01-A01 · hall included.”</p>
+          <p>Leave out addresses, passwords, access codes and personal details. We check access and coverage before confirming next steps. Public use needs separate approval.</p>
+        </details>
+      </section>
+
+      <section id="upload" class="panel" tabindex="-1" aria-labelledby="upload-title">
+        <p class="label">Upload demo</p>
+        <h2 id="upload-title">Practice the handoff</h2>
+        <p>Use a sample room image to try the review steps. Nothing is sent or saved here. Your scan stays in Matterport.</p>
+        <noscript>Enable JavaScript for the local demo. The scan guide and gallery links work without it.</noscript>
+        <div id="practice" hidden>
+          <div id="setup">
+            <label for="state">Matterport upload status</label>
+            <select id="state">
+              <option value="waiting">Waiting to upload</option>
+              <option value="transferring">Transferring</option>
+              <option value="processing">Processing</option>
+              <option value="error">Upload error</option>
+              <option value="available" selected>Available for review</option>
+            </select>
+            <p id="advice" role="status"></p>
+            <div id="ready">
+              <div id="drop">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 14v5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/></svg>
+                <strong>Drop one test image here</strong>
+                <small id="limits">JPG or PNG up to 10 MB · No client files</small>
+                <div class="choices">
+                  <button id="sample" type="button">Use example</button>
+                  <button id="browse" type="button" aria-describedby="limits">Choose file</button>
+                  <input type="file" hidden id="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png">
+                </div>
+              </div>
+              <div id="selected" hidden>
+                <span id="item"></span>
+                <button id="remove" type="button">Remove</button>
+              </div>
+              <label class="check"><input type="checkbox" id="permission">For this practice run, assume permission, privacy checks and private reviewer access are confirmed.</label>
+              <button class="action" type="button" id="review">Review selection <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div id="confirm" hidden>
+            <h3 tabindex="-1">Review your example</h3>
+            <p id="summary"></p>
+            <p>Available for review · Private access and permissions assumed for this example.</p>
+            <div class="choices">
+              <button type="button" class="action" id="finish">Simulate upload</button>
+              <button type="button" id="edit">Edit</button>
+            </div>
+          </div>
+          <div id="result" hidden>
+            <h3 tabindex="-1">Practice complete</h3>
+            <p>No file was uploaded. Foxy AI has received nothing. For a real project, use the private workspace and follow <a href="#guide">steps 3 and 4</a> in the scan guide.</p>
+            <button type="button" id="reset">Start again</button>
+          </div>
+          <p id="feedback" role="status" aria-atomic="true"></p>
+          <p id="problem" role="alert"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap"><strong>Foxy AI</strong><span>Springfield, Missouri</span><a href="mailto:hello@foxyai.studio">hello@foxyai.studio</a></footer>
+</body>
+</html>

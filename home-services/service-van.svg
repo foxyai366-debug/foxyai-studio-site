@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 446" width="760" height="446">
+  <title>A ladder van outside a house in the Ozarks</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#86c6bc"/><stop offset=".74" stop-color="#ffe8ac"/>
+    </linearGradient>
+    <pattern id="siding" width="8" height="12" patternUnits="userSpaceOnUse">
+      <rect width="8" height="12" fill="#ffedc5"/><path d="M0 11h8" stroke="#e6c698"/>
+    </pattern>
+    <pattern id="seams" width="17" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <path d="M1 0v9" stroke="#44796e" stroke-width="3"/>
+    </pattern>
+    <g id="pine">
+      <path d="M0 0l-21 59 10-4-22 50 15-6-27 60h90l-27-60 15 6-22-50 10 4Z"/>
+      <path d="M0 65v110" stroke="currentColor" stroke-width="6"/>
+    </g>
+    <g id="window" stroke="#fff8df" stroke-width="5">
+      <path fill="#214944" d="M0 0h48v70H0z"/>
+      <path fill="#5c9990" stroke="none" d="M3 4h41L3 57z"/>
+      <path d="M24 0v70M0 32h48M-6 70h60"/>
+    </g>
+    <g id="wheel">
+      <circle r="44" fill="#102f2c"/><circle r="30" fill="#5b7167"/>
+      <circle r="24" fill="#fff0ca"/><circle r="16" fill="#264942"/>
+      <circle r="11" fill="#b2c9b3"/><circle r="5" fill="#254940"/>
+      <path d="M-36 0a36 36 0 0 1 72 0" fill="none" stroke="#32524d" stroke-width="3"/>
+    </g>
+    <g id="grass" fill="#7ab49a">
+      <path d="M0 0q-9-24-29-37Q-8-34 3-12q-6-27 6-46Q17-34 10-9q12-26 30-28Q26-26 18 0Z"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h760v446H0z"/>
+  <circle cx="177" cy="116" r="82" fill="#ff9b53"/>
+  <g fill="#fff3ce">
+    <path d="M-20 94h190q-11-17-50-14-19-49-61-20Q32 19-20 45Z"/>
+    <path d="M348 57h289q-14-12-64-12-26-39-68-13-29-9-46 12-78-1-111 13"/>
+    <path d="M66 144h211q-10-12-56-11-39-39-75 0-50-1-80 11"/>
+  </g>
+  <path d="M275 69q9-1 14 6 4-10 14-12m14 28q8-1 12 4 4-8 12-9m-90 22q7-2 11 3 2-6 10-9" fill="none" stroke="#214944" stroke-linecap="round" stroke-width="3"/>
+  <path d="M0 173q79-44 191 19 89-54 161-48l137 23 271-60v237H0" fill="#77ad92"/>
+  <path d="M0 161q127 3 276 67l-39 112H0" fill="#428276"/>
+  <g fill="#32695c" color="#32695c">
+    <use href="#pine" transform="translate(94 126) scale(.79)"/>
+    <use href="#pine" transform="translate(304 115) scale(.95)"/>
+    <use href="#pine" transform="translate(350 77) scale(1.1)"/>
+    <use href="#pine" transform="translate(728 47) scale(1.5)"/>
+  </g>
+  <!-- Gables and porch -->
+  <path d="M405 99h40v80h-40z" fill="#bf522c"/><path d="M399 92h52v12h-52z" fill="#234843"/>
+  <path d="M313 203h365v155H313z" fill="#e7ba87"/>
+  <path d="M253 221 374 113h191l125 108Z" fill="#1c4944"/>
+  <path d="M253 221 374 113h191l125 108Z" fill="url(#seams)"/>
+  <path d="M252 222h440" stroke="#fff6d8" stroke-width="9"/>
+  <path d="M440 191 565 80l124 111v164H440z" fill="url(#siding)"/>
+  <path d="M434 206 565 91l131 115v16L565 109 434 224Z" fill="#ce9d6c"/>
+  <path d="M414 211 565 77l151 134" fill="none" stroke="#102f2c" stroke-width="21"/>
+  <path d="M418 219 565 89l147 130" fill="none" stroke="#fff2d0" stroke-width="10"/>
+  <circle cx="565" cy="159" r="19" fill="#234843" stroke="#fff9da" stroke-width="6"/>
+  <path d="M550 159h30m-15-15v30" stroke="#fff9da" stroke-width="4"/>
+  <use href="#window" x="483" y="198"/><use href="#window" x="599" y="198"/>
+  <path d="M426 266h274l17 24H409Z" fill="#1e534b"/>
+  <path d="M425 295h282m-27 0v62m-69-62v62" stroke="#fff5d6" stroke-width="10"/>
+  <path d="M624 300h42v57h-42z" fill="#b43d17"/>
+  <g fill="#194e45" color="#194e45">
+    <use href="#pine" transform="translate(18 75) scale(1.65)"/>
+    <use href="#pine" transform="translate(67 165) scale(1.1)"/>
+    <use href="#pine" transform="translate(759 104) scale(1.5)"/>
+  </g>
+  <path fill="#397565" d="M0 302q40-50 95-14 30-31 82 0l420 53q19-32 48-20 36-45 115-18v99H0"/>
+  <path fill="#9eb78a" d="M0 348h760v98H0z"/>
+  <path fill="#f1d4a0" d="M0 377h760v69H0z"/>
+  <path d="M0 385h132m409 0h210M32 428h300m192-5h126" stroke="#d3ac77" stroke-width="4"/>
+  <ellipse cx="382" cy="403" rx="295" ry="15" fill="#856940"/>
+  <!-- Rack and extension ladder -->
+  <g fill="none" stroke="#102f2c" stroke-width="8">
+    <path d="M192 230v-34m228 34v-34M138 214h345"/>
+    <path d="M120 191h373v19H120Z" fill="#ffe5a3"/>
+    <path d="M134 200h350" stroke-dasharray="6 23" stroke-width="17"/>
+    <path d="M115 191h382m-382 18h382" stroke="#ee692c" stroke-width="6"/>
+  </g>
+  <!-- Service van -->
+  <path d="M119 381V249q0-24 25-24h320q29 0 49 23l47 58 63 17q13 4 13 27v31Z" fill="#fff5d9" stroke="#102f2c" stroke-width="6"/>
+  <path d="M122 243q3-14 21-14h288l-18 9H133v70h-11Z" fill="#fffef1"/>
+  <path d="M122 318h235l41-18h32l-64 34H122Z" fill="#ffad58"/>
+  <path d="M122 341h251l57-32h134l54 13H444l-49 30H122" fill="#ed682f"/>
+  <path d="M560 309h-52l13 13h90z" fill="#fff5d9"/>
+  <path d="M121 354h513v22H121Z" fill="#deb882"/>
+  <path d="M113 369h531v17H113z" fill="#193c37"/>
+  <path d="M149 250h237v68H149Z M407 364V239h65q20 0 35 19l44 52v17" stroke="#c4b79b" stroke-width="3" fill="none"/>
+  <path d="M427 245h43q15 0 27 15l36 45H427Z" fill="#194740"/>
+  <path d="M434 251h36q10 0 20 12l28 35h-84Z" fill="#73aa9d"/>
+  <path d="M441 298l36-46 10 7-30 39Zm24 0 27-34 4 5-22 29Z" fill="#badac2"/>
+  <path d="M499 289h20q8 0 8 9v11h-28Z M418 326h24v6h-24zM363 295h17v5h-17z" fill="#102f2c"/>
+  <path d="M610 330h21l3 16h-24z" fill="#ffb63f"/><path d="M116 301h13v32h-13z" fill="#b43d17"/>
+  <path d="M172 381a51 51 0 0 1 102 0m225 0a51 51 0 0 1 102 0" fill="#102f2c"/>
+  <use href="#wheel" x="223" y="372"/><use href="#wheel" x="550" y="372"/>
+  <!-- Fox mark -->
+  <g transform="translate(225 246) scale(1.85)">
+    <path fill="#f57635" d="M1 2L17 13H23L39 2L34 23L20 38L6 23Z"/>
+    <path fill="#102f2c" d="M6 15L17 21L20 32L23 21L34 15L20 36Z"/>
+  </g>
+  <path d="M0 318q58 16 61 70 42-17 77 58H0Zm760 6q-73 3-83 70-29 2-60 52h143" fill="#163f39"/>
+  <use href="#grass" transform="translate(42 431) scale(1.35)"/><use href="#grass" x="708" y="424"/>
+  <use href="#grass" transform="translate(745 393) scale(.75)"/>
+  <g fill="#ff914a"><circle cx="19" cy="369" r="7"/><circle cx="77" cy="400" r="5"/><circle cx="739" cy="409" r="8"/><circle cx="696" cy="374" r="6"/></g>
+</svg>

@@ -1,0 +1,114 @@
+:root {
+  --ink: #153b36;
+  --muted: #475f58;
+  --rust: #a73510;
+  --rule: #c9d4c9;
+  --paper: #fcf9f1;
+  --mint: #e4f1e6;
+  font: 106.25%/1.55 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, p, ol, dd { margin: 0 }
+body { overflow-wrap: anywhere }
+a, summary, button { color: var(--rust); font-weight: 700; cursor: pointer; text-underline-offset: .22em }
+a:hover, summary:hover, .text:hover { color: var(--ink) }
+:focus-visible { outline: 3px solid #126abe; outline-offset: 5px }
+.skip { position: absolute; top: -8rem; padding: 1rem; background: white }
+.skip:focus { top: 0 }
+header, main, footer { width: min(92%, 64rem); margin: auto }
+header, footer, .brand, .context, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem }
+header, footer, .context { justify-content: space-between }
+header { padding: 1.15rem 0 }
+.brand { font: 700 1.5rem system-ui, sans-serif; color: inherit; text-decoration: none; letter-spacing: -.06em; gap: .48rem }
+footer, .fine { font-size: .86rem; color: var(--muted) }
+footer { margin-top: 2.5rem; padding: 1.4rem 0; border-top: 1px solid var(--rule) }
+.context { border-top: 1px solid var(--rule); padding: 1.1rem 0 .8rem; scroll-margin-top: .75rem }
+.context strong { font-size: 1.18rem }
+.context span, small { font-size: .82rem; font-weight: 750; letter-spacing: .075em; text-transform: uppercase }
+.steps, .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.steps { list-style: none; padding: 0; gap: .45rem; margin-bottom: 1.6rem }
+.steps li { border-top: .24rem solid var(--rule); padding-top: .35rem; color: var(--muted); font-size: .87rem }
+.steps [aria-current] { color: var(--rust); border-color: #df5926; font-weight: bold }
+.hero {
+  display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; align-items: center;
+  background: var(--ink); color: var(--paper); padding: clamp(1.5rem, 4vw, 3.25rem); border-radius: 1.4rem;
+}
+.hero + h2, .fine, .step + .step { margin-top: 2rem }
+.hero small { color: #ffc69c }
+.hero p { color: #e5f3e9; max-width: 55ch; font-size: 1.06rem }
+.art { width: 100%; max-width: 21rem; justify-self: center }
+h1, .heading, h2 { font: 500 clamp(2.1rem, 5vw, 3.8rem)/1.05 Georgia, serif; letter-spacing: -.035em; margin: .65rem 0 1rem }
+h2 { font-size: 1.8rem }
+p { max-width: 70ch; margin: .55rem 0 1rem }
+p:last-child { margin-bottom: 0 }
+.grid { gap: 1rem; margin: 1.5rem 0 }
+.card, aside, .notice, form { border-radius: 1rem; padding: 1.4rem; background: white; border: 1px solid var(--rule) }
+.card { display: flex; flex-direction: column; gap: .8rem; color: inherit; text-decoration: none; border-bottom-width: .25rem }
+.card small, .step > small { color: var(--rust) }
+.card strong { font-size: 1.25rem; line-height: 1.2 }
+.card span { margin-top: auto; font-size: .88rem; font-weight: 500; color: var(--muted) }
+.card:hover, .card:focus-visible { background: var(--mint); border-color: var(--ink) }
+.card small::after { content: '→'; float: right }
+.columns { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1rem, 4vw, 3rem); margin: 1.5rem 0; align-items: start }
+aside, .notice { background: var(--mint); border: 0 }
+.notice { margin: 1.25rem 0 }
+.notice p { margin: .3rem 0 }
+.notice strong { font-size: 1.2rem }
+details { border-top: 1px solid var(--rule); margin-top: 1rem }
+summary { padding: .85rem 0 }
+details + details { margin-top: 0 }
+.timeline { padding-left: 1.5rem }
+.timeline li { padding: .4rem 0 .6rem .3rem }
+.timeline li::marker { color: var(--rust); font-weight: bold }
+button { background: var(--rust); color: white; font: inherit; font-weight: 700; border: none; padding: .8rem 1.3rem; border-radius: 2rem }
+button:hover { background: var(--ink) }
+button span { margin-left: .5rem }
+.text { background: transparent; color: var(--rust); padding-inline: .25rem; text-decoration: underline }
+.text:hover { background: transparent }
+form { max-width: 46rem; margin-top: 1.5rem }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0 }
+legend { font-weight: 700; padding: 0 }
+.field { margin: 1rem 0 1.5rem }
+label, dt { display: block; font-weight: 650 }
+.field span { color: var(--muted); font-size: .9rem; display: block; margin-top: .2rem }
+textarea, select { width: 100%; border: 1px solid #60786e; border-radius: .5rem; padding: .7rem; font: inherit; color: inherit; background: var(--paper); margin-top: .5rem; resize: vertical }
+.check { display: flex; gap: .7rem; align-items: flex-start }
+input { width: 1.3rem; height: 1.3rem; flex: none; accent-color: var(--ink) }
+[aria-invalid] { border-color: #ad1c17 }
+#error { font-weight: bold; color: #9f170d }
+dd { margin: .1rem 0 .9rem; white-space: pre-wrap }
+@media (max-width: 52rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .columns { grid-template-columns: 1fr }
+  .hero { grid-template-columns: 1fr }
+  .art { display: none }
+}
+@media (max-width: 36rem) {
+  .grid { grid-template-columns: 1fr }
+  .hero, .notice, aside, form { padding: 1.1rem }
+  .actions { flex-direction: column; align-items: stretch }
+  .context { gap: .2rem }
+  footer { flex-direction: column; align-items: flex-start }
+  .steps li { font-size: .8rem }
+}
+@media print {
+  :root { font-size: 11pt; color: black; background: white }
+  .skip, button, .steps, .art, #recap, form { display: none }
+  .hero, .hero p, .hero small, aside, .notice { display: block; color: black; background: white; padding: 0 }
+  .card, .timeline li { break-inside: avoid }
+}
+
+.send { margin-top: 1.5rem; max-width: 46rem; border-left: .3rem solid var(--ink) }
+#recap { max-width: 46rem }
+#recap dl { user-select: text }
+#recap dt { margin-top: .9rem }
+#thanks details a { display: inline-block; min-height: 2.65rem }
+#thanks details p { margin-top: 0 }
+#intake select { min-width: 0; max-width: 100% }
+@media (max-width: 36rem) {
+  select { padding-inline: .3rem; font-size: 1rem }
+  .check { gap: .45rem }
+}
