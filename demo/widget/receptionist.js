@@ -82,7 +82,7 @@
       ["I have a billing question.", "invoice.permission"],
       ["I spotted an issue in a proof.", "proof.permission"]
     ]);
-    screen("pilot", "For a 24/7 AI Receptionist setup, Ivy would ask what your own desk should handle. Which example fits?", [
+    screen("pilot", "For an AI Receptionist setup, Ivy would ask what your own desk should handle. Which example fits?", [
       ["Answer routine questions.", "answers.permission"],
       ["Take messages if no one picks up.", "backup.permission"]
     ]);
@@ -95,7 +95,7 @@
       ["Which payment methods are supported?", "payment"],
       ["Is this a real call?", "privacy"]
     ]);
-    screen("scope", "Foxy AI is based in Springfield, Missouri. Remote projects include websites, video edits, CAD design and tour finishing. Which example interests you?", [
+    screen("scope", "Foxy AI is based in Missouri. Remote projects include websites, video edits, CAD design and tour finishing. Which example interests you?", [
       ["A tour from my own phone scan.", "scan"],
       ["Editing my existing drone footage.", "reel"],
       ["A website review.", "site.permission"]
