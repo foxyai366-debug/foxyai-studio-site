@@ -1,0 +1,35 @@
+.chooser-hero { padding-block: clamp(2.2rem, 6vw, 4.2rem) 1.4rem }
+.chooser-hero h1 { max-width: 16ch }
+.tiles { margin-top: 1.6rem }
+.tile img { aspect-ratio: 4/3; object-fit: cover }
+.service-hero { padding-block: clamp(1.6rem, 4vw, 3.2rem) }
+.service-hero h1 { max-width: 14ch }
+.hero-media img { aspect-ratio: 4/3; object-fit: cover }
+.section h2 { margin-bottom: 1.1rem }
+.card .icon, .step .icon { margin-bottom: .7rem; color: var(--ink) }
+.step .num { font: 700 .85rem/1 var(--sans); letter-spacing: .08em; margin-bottom: .45rem }
+.proof { padding: 1rem }
+.proof-frame { min-height: 22rem }
+.call-log, .kit {
+  display: grid;
+  gap: .7rem;
+  padding: 1rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+}
+.call-log table { width: 100%; border-collapse: collapse; font-size: 1rem }
+.call-log th, .call-log td { text-align: left; padding: .55rem .3rem; border-bottom: 1px solid var(--line); color: var(--ink) }
+.kit .bubble { padding: .85rem 1rem; border-radius: 1rem; background: var(--mint); color: var(--ink) }
+.close-cta { padding-block: 2.4rem 1rem }
+.close-cta h2 { margin-bottom: 1.25rem; }
+@media (max-width: 47.99rem) {
+  .service-hero .actions,
+  .chooser-hero .actions { margin-top: 1rem; }
+  .hero-split .hero-media { margin-top: 1rem; }
+  .price-card .actions { margin-top: 1rem; }
+}
+.contact-hero img { aspect-ratio: 16/10; object-fit: cover }
+@media (min-width: 48rem) {
+  .hero-media img, .contact-hero img { aspect-ratio: 5/4 }
+}

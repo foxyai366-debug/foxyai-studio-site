@@ -1,8 +1,34 @@
 [hidden] { display: none !important; }
+.menu { padding: 0; border: 0; background: transparent; }
+.menu summary::after,
+.menu[open] summary::after { content: none; }
+.hero { padding-block: 2.2rem 1rem; }
+.lede { max-width: 42rem; }
+#demo-grid.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+.card .num {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.card h3 { margin: .45rem 0 .3rem; }
 .turnstile-box { margin-top: 1.5rem; min-height: 70px; }
-.call-panel { margin-top: 1.5rem; background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; padding: 1.2rem 1.4rem; }
-.call-status { margin: 0; color: var(--text); }
-.call-timer { margin: .6rem 0 0; font-size: 1.4rem; font-weight: 700; color: var(--accent); }
+.call-panel {
+  margin-top: 1.5rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.2rem 1.4rem;
+}
+.call-status { margin: 0; color: var(--ink); }
+.call-timer { margin: .6rem 0 0; font-size: 1.4rem; font-weight: 700; color: var(--ink); }
 .call-panel .button { margin-top: 1rem; }
 .card .ask { color: var(--muted); margin: .4rem 0 1rem; }
 button.button { border: 0; cursor: pointer; font: inherit; }

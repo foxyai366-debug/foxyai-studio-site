@@ -6,12 +6,17 @@
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 body {
-  width: min(1120px, 91%);
-  margin: auto;
+  width: auto;
+  margin: 0;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   min-height: 100svh;
+}
+foxy-receptionist {
+  display: block;
+  min-height: 28rem;
+  width: min(28rem, 100%);
 }
 header, footer, .brand, .views, button, .eyebrow {
   display: flex;
@@ -54,7 +59,7 @@ h1 { font: 500 clamp(3rem, 7.35vw, 5.9rem)/1.07 Georgia, serif; margin: 1rem 0; 
 em { font-weight: 400 }
 h1 span { color: #ec6b32 }
 .lead { font-size: clamp(1.1rem, 1.55vw, 1.35rem); max-width: 26rem; color: #495d53; margin: 0 }
-.scene { display: block; width: 100%; max-width: 31rem; height: auto; margin: 2.2rem auto 0 }
+.scene { display: block; width: 100%; max-width: 31rem; height: auto; aspect-ratio: 500 / 244; margin: 2.2rem auto 0 }
 footer { border-top: 1px solid #d9ddd3; font-size: .875rem; color: #506055 }
 b { margin: 0 .3em }
 @media (max-width: 52rem) {
@@ -63,6 +68,7 @@ b { margin: 0 .3em }
   .compact .scene { display: block }
   h1 { margin: .4rem 0 }
   .lead { font-size: 1rem }
+  button, .pilot-button, .pilot-link, .brand, nav a { min-height: 44px }
   header { padding: .9rem 0 }
   .brand { font-size: 1.2rem }
   .brand img { width: 30px; height: 30px }

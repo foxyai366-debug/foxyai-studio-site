@@ -11,6 +11,7 @@
 }
 * { box-sizing: border-box }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 "Helvetica Neue", Helvetica, Arial, sans-serif; overflow-wrap: anywhere }
+.site-header, .site-footer { width: min(90%, 76rem) }
 .wrap { width: min(90%, 76rem); margin-inline: auto }
 :where(section, article, main) { scroll-margin-top: 1rem }
 section, .brief .wrap, .plans .wrap { padding-block: var(--space) }

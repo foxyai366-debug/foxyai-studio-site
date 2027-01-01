@@ -18,7 +18,7 @@ a:hover, summary:hover, .text:hover { color: var(--ink) }
 :focus-visible { outline: 3px solid #126abe; outline-offset: 5px }
 .skip { position: absolute; top: -8rem; padding: 1rem; background: white }
 .skip:focus { top: 0 }
-header, main, footer { width: min(92%, 64rem); margin: auto }
+header, main, footer, .site-header, .site-footer { width: min(92%, 64rem); margin: auto }
 header, footer, .brand, .context, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem }
 header, footer, .context { justify-content: space-between }
 header { padding: 1.15rem 0 }

@@ -23,23 +23,22 @@
   <meta property="og:url" content="https://foxyai.studio/scan-guide/">
   <meta property="og:image" content="https://foxyai.studio/card.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/theme.css">
 </head>
 <body>
-  <a href="#main" class="skip">Skip to scan instructions</a>
-  <header>
-    <div class="wrap bar">
-      <a class="brand" href="/"><img src="../pilot/fox.svg" width="40" height="40" alt="">Foxy AI</a>
-      <nav aria-label="On this page">
-        <a href="#guide">Scan guide</a>
-        <a href="#upload">Upload demo</a>
-        <a href="#gallery">Gallery</a>
-        <a href="/contact/">Contact</a>
-      </nav>
-      <span class="private">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
-        Remote only
-      </span>
-    </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/fox.svg" width="40" height="40" alt="">Foxy AI</a>
+    <details class="menu">
+    <summary aria-expanded="false">Menu</summary>
+    <nav id="site-nav" aria-label="Main">
+      <a href="/">Services</a>
+      <a href="/receptionist/">AI Receptionist</a>
+      <a href="/reviews/">Reviews</a>
+      <a href="/tours/">3D Tours</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </details>
   </header>
   <main id="main" class="wrap">
     <div class="hero">
@@ -47,7 +46,7 @@
         <p class="label">Remote Matterport finishing</p>
         <h1>Prepare your<br><em>phone scan.</em></h1>
         <p class="lede">You scan the rooms with Matterport Capture on your phone. Foxy AI checks the walkthrough and finishes your tour remotely.</p>
-        <p class="service"><a href="https://foxyai.studio/#service-8">Explore remote tour finishing · Service 8 →</a></p>
+        <p class="service"><a href="/services/#service-8">Explore remote tour finishing · Service 8 →</a></p>
         <a class="action" href="#upload">Practice the handoff <span aria-hidden="true">↓</span></a>
       </div>
 
@@ -160,6 +159,13 @@
       </section>
     </div>
   </main>
-  <footer class="wrap"><strong>Foxy AI</strong><span>Missouri</span><a href="/contact/">Contact</a><a href="mailto:hello@foxyai.studio">hello@foxyai.studio</a></footer>
+    <footer class="site-footer">
+    <span>© 2027 Foxy AI · foxyai.studio</span>
+    <a href="/contact/">Contact</a>
+    <a href="mailto:foxyai366@gmail.com">foxyai366@gmail.com</a>
+    <a href="/services/">Other services</a>
+    <span>Gym tours are captured in person. Other services are delivered remotely.</span>
+  </footer>
+  <script defer src="/site.js"></script>
 </body>
 </html>

@@ -10,6 +10,7 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body, h1, h2, h3, p { margin: 0; }
+.site-header, .site-footer { width: min(74rem, 90%); }
 p { color: var(--muted); }
 a { color: inherit; text-underline-offset: .25rem; }
 button, select { color: inherit; font: inherit; cursor: pointer; }
