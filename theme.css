@@ -254,6 +254,7 @@ details[open] summary::after { content: "−" }
 .sticky-cta { display: none; }
 .sticky-cta[hidden] { display: none !important; }
 body.sticky-on { padding-bottom: calc(var(--sticky) + env(safe-area-inset-bottom, 0px)); }
+body.sticky-on { scroll-padding-bottom: calc(var(--sticky) + 1rem); }
 .button-quiet {
   display: inline-flex;
   align-items: center;
