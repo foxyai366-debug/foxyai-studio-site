@@ -8,8 +8,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self' https://challenges.cloudflare.com https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; connect-src 'self' https://foxy-demos.foxyai366.workers.dev https://challenges.cloudflare.com https://api.retellai.com https://*.retellai.com wss://api.retellai.com wss://*.retellai.com; frame-src https://challenges.cloudflare.com; media-src 'self' blob: mediastream:">
   <title>Maren demo calls | Foxy AI</title>
   <meta name="description" content="Talk to Maren, our AI receptionist, on a demo line for a sample business. Calls are capped at 3 minutes and aren't recorded.">
-  <meta name="theme-color" content="#171921">
-  <link rel="stylesheet" href="/site.css">
+  <meta name="theme-color" content="#fcf8ef">
+  <link rel="stylesheet" href="/theme.css">
   <link rel="stylesheet" href="demos.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -21,16 +21,18 @@
   <script src="demos.js" defer></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="/">Foxy AI</a>
-  <nav aria-label="Main">
-    <a href="/receptionist/#demo">Written demo</a>
-    <a href="/receptionist/#pricing">Pricing</a>
-    <a href="/receptionist/#consent">Consent notice</a>
-    <a href="/contact/">Contact</a>
-  </nav>
-</header>
-<main>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/fox.svg" width="40" height="40" alt="">Foxy AI</a>
+    <nav aria-label="Main">
+      <a href="/">Services</a>
+      <a href="/receptionist/">AI Receptionist</a>
+      <a href="/reviews/">Reviews</a>
+      <a href="/tours/">3D Tours</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </header>
+<main id="main">
   <section class="hero">
     <p class="label">Demo lines</p>
     <h1>Talk to Maren</h1>
@@ -48,10 +50,11 @@
     </div>
   </section>
 </main>
-<footer>
+<footer class="site-footer">
   <span>© 2027 Foxy AI · foxyai.studio</span>
   <a href="/contact/">Contact</a>
-  <a href="mailto:hello@foxyai.studio">hello@foxyai.studio</a>
+  <a href="mailto:foxyai366@gmail.com">foxyai366@gmail.com</a>
+  <a href="/services/">Other services</a>
   <span>All services delivered remotely.</span>
 </footer>
 </body>
