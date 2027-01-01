@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; script-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
   <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" content="#fcf8ef">
-  <title>Google Review Boost for Local Businesses | Foxy AI</title>
-  <meta name="description" content="Foxy AI’s $149 Google Review Boost and Profile Audit, plus $500/mo ongoing management, for owner-run local businesses in Missouri. Built to follow FTC and Google review rules. Start with the $149 Review Boost audit.">
+  <title>Google Review Request Setup — $149 | Foxy AI</title>
+  <meta name="description" content="Get ready-to-send Google review requests, a QR code and reply templates for $149, one time. Foxy AI helps with setup for 14 days.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://foxyai.studio/reviews/">
   <meta property="og:type" content="website">
@@ -20,312 +20,240 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Foxy AI — remote creative, automation and 3D services">
-  <link rel="stylesheet" href="reviews.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Service",
-        "@id": "https://foxyai.studio/reviews/#service",
-        "url": "https://foxyai.studio/reviews/",
-        "name": "Google Review Boost & Profile Audit",
-        "serviceType": "Honest Google review-request setup and management",
-        "provider": {
-          "@type": "Organization",
-          "name": "Foxy AI",
-          "url": "https://foxyai.studio/",
-          "location": {"@type": "Place", "name": "Missouri"}
-        },
-        "audience": {
-          "@type": "BusinessAudience",
-          "audienceType": "Owner-run home services, med spas, dentists and restaurants"
-        },
-        "areaServed": "US",
-        "offers": [
-          {
-            "@type": "Offer",
-            "name": "Google Review Boost & Profile Audit",
-            "price": "149",
-            "priceCurrency": "USD"
-          },
-          {
-            "@type": "Offer",
-            "name": "Ongoing management",
-            "price": "500",
-            "priceCurrency": "USD"
-          }
-        ]
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": "Do you text our customers for us?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. We never text the business’s customers ourselves. The owner sends the review requests, using the kit, to every customer equally."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you write reviews for customers?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. We ask real customers for honest reviews only. We do not write reviews for customers, buy reviews, or post fake reviews."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you offer a discount or gift for a review?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. Review Boost uses no incentives. A request asks for an honest review of the real visit or job, with nothing offered in return."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Do you only ask happy customers?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "No. We do not use review gating. Unhappy customers are not filtered away from Google. The owner sends the same request to every customer equally."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Who replies to new reviews?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "On ongoing management, we draft a reply for owner approval and post it after you approve. Private job or patient details stay out of public responses."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "What does the $149 audit cover?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "The $149 Google Review Boost and Profile Audit includes a written 5-point Google Business Profile audit, a review-request kit the owner sends, reply templates, and 14 days of setup help."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "How do we start?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Use the Start the $149 audit button for secure Square checkout. You can also email hello@foxyai.studio. Tell us the business name, town and the public Google listing if you have one. Leave out customer records."
-            }
-          }
-        ]
-      }
-    ]
-  }
-  </script>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/theme.css">
+  <link rel="stylesheet" href="/landing.css">
+  <script defer src="/site.js"></script>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://foxyai.studio/#organization",
+      "name": "Foxy AI",
+      "url": "https://foxyai.studio/",
+      "logo": "https://foxyai.studio/fox.svg",
+      "email": "foxyai366@gmail.com",
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "US"
+        },
+        "Springfield, Missouri area"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://foxyai.studio/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Review Boost",
+          "item": "https://foxyai.studio/reviews/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "name": "Google Review Request Setup",
+      "serviceType": "Google review request setup",
+      "url": "https://foxyai.studio/reviews/",
+      "provider": {
+        "@id": "https://foxyai.studio/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "US"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "149",
+        "priceCurrency": "USD",
+        "url": "https://foxyai.studio/reviews/"
+      }
+    }
+  ]
+}
+  </script>
 </head>
-<body id="top">
-  <a href="#main" class="skip">Skip to content</a>
-  <header class="wrap">
-    <a class="brand" href="/"><img src="../pilot/fox.svg" width="40" height="40" alt="">Foxy AI</a>
-    <nav aria-label="On this page">
-      <a href="#included">What’s included</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#process">Process</a>
-      <a href="#honest">Honest reviews</a>
-      <a href="#faq">FAQ</a>
+<body class="has-sticky">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/"><img src="/fox.svg" width="40" height="40" alt="">Foxy AI</a>
+    <nav aria-label="Main">
+      <a href="/">Services</a>
+      <a href="/receptionist/">AI Receptionist</a>
+      <a href="/reviews/">Reviews</a>
+      <a href="/tours/">3D Tours</a>
       <a href="/contact/">Contact</a>
     </nav>
-    <a class="button small" href="https://square.link/u/jbKhAXYw" rel="noopener">$149 audit <span aria-hidden="true">↗</span></a>
   </header>
   <main id="main">
-    <section class="hero wrap" aria-labelledby="headline">
-      <div class="pitch">
-        <p class="label"><span class="rule"></span>Review Boost · Missouri</p>
-        <h1 id="headline">Good work happens.<br><em>The review request doesn’t.</em></h1>
-        <p class="lead">Foxy AI sets up an honest review-request kit for owner-run local businesses. You send the request to every customer equally. We never text your customers ourselves. Built to follow FTC and Google review rules.</p>
+    <section class="service-hero hero-split">
+      <div>
+        <p class="label">Google review requests, set up for you</p>
+        <h1>Ask every customer for an honest review</h1>
+        <p class="subline">Foxy AI prepares your review-request kit, and you send the requests.</p>
+        <p class="price-line">$149 one-time</p>
+        <p class="actions"><a class="button" data-hero-cta href="https://square.link/u/jbKhAXYw" rel="noopener">Get Review Boost $149</a></p>
+        <p class="reassure">Not happy within 14 days of setup? Full refund.</p>
       </div>
-      <aside class="panel" aria-label="What the $149 audit includes">
-        <span class="tag">$149 one-time</span>
-        <h2>Google Review Boost &amp; Profile Audit</h2>
-        <p>Built for non-technical owners who already have real customers and no time to chase reviews.</p>
+      <div class="hero-media">
+        <picture>
+          <source type="image/webp" srcset="/images/shop-390.webp 390w, /images/shop-780.webp 780w, /images/shop-1200.webp 1200w" sizes="(max-width: 48rem) 92vw, 34rem">
+          <img src="/images/shop-780.webp" width="780" height="1170" alt="A small storefront with a wooden ticket counter between glass doors." fetchpriority="high">
+        </picture>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What you get</h2>
+      <div class="grid-3">
+        <article class="card">
+          <picture>
+            <source type="image/webp" srcset="/images/electrician-390.webp 390w, /images/electrician-780.webp 780w" sizes="(max-width: 48rem) 92vw, 22rem">
+            <img src="/images/electrician-780.webp" width="780" height="1040" alt="A technician working on a circuit breaker panel." loading="lazy">
+          </picture>
+          <h3>Forgot to ask? Use ready scripts.</h3>
+        </article>
+        <article class="card">
+          <picture>
+            <source type="image/webp" srcset="/images/phone-counter-390.webp 390w, /images/phone-counter-780.webp 780w" sizes="(max-width: 48rem) 92vw, 22rem">
+            <img src="/images/phone-counter-780.webp" width="780" height="472" alt="A man sitting at a counter using a cell phone." loading="lazy">
+          </picture>
+          <h3>Too many steps? Use QR codes.</h3>
+        </article>
+        <article class="card">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <h3>Unsure what to reply? Use templates.</h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>How it works</h2>
+      <div class="steps">
+        <article class="card step">
+          <p class="num">01</p>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+          <h3>We confirm the scope in writing before paid work starts.</h3>
+        </article>
+        <article class="card step">
+          <p class="num">02</p>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <h3>We audit your Google Business Profile and prepare your kit.</h3>
+        </article>
+        <article class="card step">
+          <p class="num">03</p>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg>
+          <h3>You send the same review request to every customer.</h3>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="illus" aria-hidden="true">
+        <svg viewBox="0 0 160 120">
+          <rect x="18" y="12" width="52" height="96" rx="8"/>
+          <rect x="28" y="24" width="32" height="56" rx="2"/>
+          <rect x="90" y="28" width="52" height="52"/>
+          <path d="M98 36h12v12H98zM122 36h12v12h-12zM98 60h12v12H98zM122 60h8M122 68h12"/>
+        </svg>
+      </div>
+      <p class="caption">Illustration only: the kit includes text and email scripts and a QR code.</p>
+    </section>
+
+    <section class="section" aria-labelledby="risk-h">
+      <div class="risk">
+        <h2 id="risk-h">Not happy within 14 days of setup? Full refund.</h2>
+        <p>Fixed price, no contract.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <article class="price-card">
+        <h3>Google Review Boost &amp; Profile Audit</h3>
+        <p class="price">$149 one-time</p>
         <ul>
           <li>Written 5-point Google Business Profile audit</li>
           <li>Review-request kit the owner sends</li>
           <li>Reply templates for positive, neutral and negative reviews</li>
           <li>14 days of done-for-you setup help</li>
+          <li>Secure checkout by Square.</li>
         </ul>
-      </aside>
-      <div class="actions">
-        <a class="button" href="https://square.link/u/jbKhAXYw" rel="noopener">Start the $149 audit</a>
-        <p>Secure checkout by Square. One-time $149 charge.</p>
-        <p><a href="#included">See what's included</a>. $149 Google Review Boost &amp; Profile Audit, one-time. Ongoing management $500/mo.</p>
-      </div>
+        <p class="actions"><a class="button" href="https://square.link/u/jbKhAXYw" rel="noopener">Get Review Boost $149</a></p>
+      </article>
     </section>
-    <aside class="audiences wrap" aria-label="Businesses this is for">
-      <span><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M2 17 16 4l14 13M6 16v11h20V16M13 27v-9h6v9"/></svg>Home services</span>
-      <span><svg aria-hidden="true" viewBox="0 0 32 32"><circle cx="16" cy="12" r="5"/><path d="M8 27c1.5-6 14.5-6 16 0M16 17v4"/></svg>Med spas</span>
-      <span><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M10 6h12v6H10zM8 12h16v14H8zM16 16v6M13 19h6"/></svg>Dentists</span>
-      <span><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 8h20v4H6zM8 12v14h16V12M12 18h8"/></svg>Restaurants</span>
-    </aside>
-    <section class="wrap split" id="included">
-      <div>
-        <p class="label">What’s included</p>
-        <h2>You send the request. We prepare the kit.</h2>
-      </div>
-      <div class="rows">
-        <article>
-          <h3>Written 5-point Google Business Profile audit</h3>
-          <p>The $149 audit covers profile completeness, review count vs 3 local competitors, star rating and recency vs those competitors, owner response rate, and photo freshness.</p>
-        </article>
-        <article>
-          <h3>Review-request kit</h3>
-          <p>You get text and email scripts plus a QR code linked to the Google review page. The owner sends the requests to every customer equally. We never text the business’s customers ourselves.</p>
-        </article>
-        <article>
-          <h3>Reply templates</h3>
-          <p>The $149 package includes reply templates for positive, neutral and negative reviews. The customer writes the review. You keep the public voice.</p>
-        </article>
-        <article>
-          <h3>14 days of setup help</h3>
-          <p>After the audit, we help you put the kit in place for 14 days: the scripts, the QR code and how to send the same request after each job or visit.</p>
-        </article>
-        <article>
-          <h3>Ongoing management, $500/mo</h3>
-          <p>Review monitoring, with replies drafted for owner approval and then posted. Regular Google Business Profile posts, with your approval. Local social posts.</p>
-        </article>
-      </div>
+
+    <section class="section faq">
+      <h2>Questions</h2>
+      <details>
+        <summary>What does the audit cover?</summary>
+        <p>The written audit checks profile completeness and review count vs 3 local competitors.</p>
+        <p>It also checks star rating and recency vs those competitors, owner response rate, and photo freshness.</p>
+        <p>The kit includes text and email scripts plus a QR code linked to the Google review page.</p>
+        <p>After the audit, we help with the scripts, the QR code and sending requests for 14 days.</p>
+        <p>Made for owner-run home services, med spas, dentists and restaurants with existing customers.</p>
+        <p>We work remotely from Missouri with businesses anywhere in the US.</p>
+      </details>
+      <details>
+        <summary>What is your review policy?</summary>
+        <p>Review Boost is built to follow FTC and Google review rules.</p>
+        <p>Real reviews come from real customers, in their own words.</p>
+        <p>The owner sends every request. We never text the business’s customers ourselves.</p>
+        <p>The owner sends the same request to every customer equally.</p>
+        <p>No incentives.</p>
+        <p>We do not offer discounts, gifts, refunds or any other reward in exchange for a review.</p>
+        <p>No review gating.</p>
+        <p>We do not filter unhappy customers away from Google.</p>
+        <p>A request is not limited to people we expect to leave a high rating.</p>
+        <p>No fake or purchased reviews. We do not buy reviews, trade reviews or post reviews ourselves.</p>
+        <p>No review-writing for customers. We do not write the customer’s review.</p>
+        <p>We can draft your public reply, and you approve it first.</p>
+        <p>No promised star ratings and no guaranteed review counts.</p>
+      </details>
+      <details>
+        <summary>How do refunds work?</summary>
+        <p>Not happy within 14 days of setup? Full refund.</p>
+        <p>The refund is for the service only and is never tied to review content.</p>
+      </details>
+      <details>
+        <summary>Can I get ongoing help afterward?</summary>
+        <p>Ongoing management, $500/mo.</p>
+        <p>Review monitoring, with replies drafted for owner approval and then posted.</p>
+        <p>Regular Google Business Profile posts, with your approval. Local social posts.</p>
+        <p>Private job or patient details stay out of public responses.</p>
+        <p>The $500/mo management plan is arranged in writing after the audit.</p>
+        <p>We confirm scope in writing before paid work starts.</p>
+        <p>To ask about management, email <a href="mailto:hello@foxyai.studio">hello@foxyai.studio</a>.</p>
+        <p>Include your business name, town and public Google listing.</p>
+        <p>Leave out customer records.</p>
+      </details>
     </section>
-    <section class="plans" id="pricing">
-      <div class="wrap">
-        <p class="label">Pricing · USD</p>
-        <h2>Two offers. No other packages on this page.</h2>
-        <p>We confirm scope in writing before paid work starts. Built to follow FTC and Google review rules. No promised star ratings and no guaranteed review counts.</p>
-        <div class="two">
-          <article>
-            <h3>Google Review Boost &amp; Profile Audit</h3>
-            <p class="price">$149 <span>one-time</span></p>
-            <ul>
-              <li>Written 5-point Google Business Profile audit: profile completeness, review count vs 3 local competitors, star rating and recency vs those competitors, owner response rate, photo freshness</li>
-              <li>Review-request kit: text and email scripts plus a QR code linked to the Google review page, sent by the owner to every customer equally</li>
-              <li>Reply templates for positive, neutral and negative reviews</li>
-              <li>14 days of done-for-you setup help</li>
-            </ul>
-            <p>Pilot fee credited 100% toward Month 1 if you sign a monthly retainer within 7 days of the pilot ending.</p>
-            <a href="https://square.link/u/jbKhAXYw" rel="noopener">Start the $149 audit</a>
-            <p>Secure checkout by Square. One-time $149 charge.</p>
-          </article>
-          <article>
-            <h3>Ongoing management</h3>
-            <p class="price">$500/mo</p>
-            <ul>
-              <li>Review monitoring, with replies drafted for owner approval and then posted</li>
-              <li>Regular Google Business Profile posts, with your approval</li>
-              <li>Local social posts</li>
-            </ul>
-            <a href="mailto:hello@foxyai.studio?subject=Review%20Boost%20management">Ask about ongoing management →</a>
-          </article>
-        </div>
-        <p class="note">The $149 audit can be paid through secure Square checkout with the “Start the $149 audit” button. The $500/mo management plan is arranged in writing after the audit.</p>
-      </div>
-    </section>
-    <section class="wrap" id="process">
-      <p class="label">How it works</p>
-      <h2>Three steps.</h2>
-      <ol class="three steps">
-        <li>
-          <h3>Start the $149 audit</h3>
-          <p>Pay through secure Square checkout with the Start the $149 audit button. We confirm the 5-point audit, the request kit and the 14 days of setup help in writing.</p>
-        </li>
-        <li>
-          <h3>Approve the $149 setup</h3>
-          <p>If the Google Review Boost &amp; Profile Audit fits, we confirm the 5-point audit, the request kit and the 14 days of setup help in writing. You send every request yourself.</p>
-        </li>
-        <li>
-          <h3>Decide on $500/mo management</h3>
-          <p>If you want ongoing help, we monitor reviews, draft replies for your approval, then post them, and keep Google Business Profile and local social posts moving.</p>
-        </li>
-      </ol>
-      <aside class="local">
-        <div>
-          <p class="label">Local studio</p>
-          <h3>Missouri</h3>
-        </div>
-        <p>Based in Missouri. Review Boost works remotely with owner-run businesses anywhere in the US. Tell us your town and the kind of work you do. We keep the setup remote and the language plain. We never text your customers ourselves.</p>
-      </aside>
-    </section>
-    <section class="trust" id="honest" aria-labelledby="honest-title">
-      <div class="wrap">
-        <p class="label">Trust</p>
-        <h2 id="honest-title">Honest reviews only.</h2>
-        <p>Review Boost is built to follow FTC and Google review rules. Real reviews come from real customers, in their own words.</p>
-        <ul class="trust-list">
-          <li><strong>Real customers, honest reviews.</strong> We ask real customers for honest reviews only. The customer writes the review in their own words.</li>
-          <li><strong>The owner sends every request.</strong> We never text the business’s customers ourselves. The owner sends the same request to every customer equally.</li>
-          <li><strong>No incentives.</strong> We do not offer discounts, gifts, refunds or any other reward in exchange for a review.</li>
-          <li><strong>No review gating.</strong> We do not filter unhappy customers away from Google. A request is not limited to people we expect to leave a high rating.</li>
-          <li><strong>No fake or purchased reviews.</strong> We do not buy reviews, trade reviews or post reviews ourselves.</li>
-          <li><strong>No review-writing for customers.</strong> We do not write the customer’s review. We can draft your public reply, and you approve it first.</li>
-        </ul>
-      </div>
-    </section>
-    <section class="wrap split" id="faq">
-      <div>
-        <p class="label">FAQ</p>
-        <h2>Before you start</h2>
-      </div>
-      <div class="rows">
-        <details>
-          <summary>Do you text our customers for us?</summary>
-          <p>No. We never text the business’s customers ourselves. The owner sends the review requests, using the kit, to every customer equally.</p>
-        </details>
-        <details>
-          <summary>Do you write reviews for customers?</summary>
-          <p>No. We ask real customers for honest reviews only. We do not write reviews for customers, buy reviews, or post fake reviews.</p>
-        </details>
-        <details>
-          <summary>Do you offer a discount or gift for a review?</summary>
-          <p>No. Review Boost uses no incentives. A request asks for an honest review of the real visit or job, with nothing offered in return.</p>
-        </details>
-        <details>
-          <summary>Do you only ask happy customers?</summary>
-          <p>No. We do not use review gating. Unhappy customers are not filtered away from Google. The owner sends the same request to every customer equally.</p>
-        </details>
-        <details>
-          <summary>Who replies to new reviews?</summary>
-          <p>On ongoing management, we draft a reply for owner approval and post it after you approve. Private job or patient details stay out of public responses.</p>
-        </details>
-        <details>
-          <summary>What does the $149 audit cover?</summary>
-          <p>The $149 Google Review Boost and Profile Audit includes a written 5-point Google Business Profile audit, a review-request kit the owner sends, reply templates, and 14 days of setup help.</p>
-        </details>
-        <details>
-          <summary>How do we start?</summary>
-          <p>Use the <a href="https://square.link/u/jbKhAXYw" rel="noopener">Start the $149 audit</a> button for secure Square checkout. You can also email <a href="mailto:hello@foxyai.studio">hello@foxyai.studio</a>. Tell us the business name, town and the public Google listing if you have one. Leave out customer records.</p>
-        </details>
-      </div>
-    </section>
-    <section class="close" aria-labelledby="close-title">
-      <div class="wrap">
-        <p class="label">$149 audit</p>
-        <h2 id="close-title">See what customers already find.</h2>
-        <p>Start the $149 Google Review Boost and Profile Audit. Secure checkout by Square. One-time $149 charge.</p>
-        <div class="actions">
-          <a class="button" href="https://square.link/u/jbKhAXYw" rel="noopener">Start the $149 audit</a>
-          <p>Secure checkout by Square. One-time $149 charge.</p>
-          <a class="linkish" href="mailto:hello@foxyai.studio">Email hello@foxyai.studio</a>
-        </div>
-      </div>
+
+    <section class="close-cta" data-cta-end>
+      <a class="button" href="https://square.link/u/jbKhAXYw" rel="noopener">Get Review Boost $149</a>
     </section>
   </main>
-  <footer class="wrap">
-    <strong>Foxy AI</strong>
-    <span>Missouri</span>
+  <footer class="site-footer">
+    <span>© 2027 Foxy AI · foxyai.studio</span>
     <a href="/contact/">Contact</a>
-    <a href="mailto:hello@foxyai.studio">hello@foxyai.studio</a>
-    <a href="/">All Foxy AI services</a>
+    <a href="mailto:foxyai366@gmail.com">foxyai366@gmail.com</a>
+    <a href="/services/">Other services</a>
+    <span>All services delivered remotely.</span>
   </footer>
+  <div class="sticky-cta" hidden>
+    <a class="button" href="https://square.link/u/jbKhAXYw" rel="noopener">Get Review Boost $149</a>
+  </div>
 </body>
 </html>
