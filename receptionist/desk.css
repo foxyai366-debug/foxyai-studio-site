@@ -72,6 +72,17 @@ h3 { font-size: 1.18rem; line-height: 1.25; letter-spacing: -.025em }
   font-size: clamp(1.1rem, 1.44vw, 1.3rem);
   line-height: 1.5;
 }
+.positioning h2 {
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  max-width: 42rem;
+}
+.positioning ul {
+  margin: 1.1rem 0 0;
+  padding-left: 1.15rem;
+  max-width: 62ch;
+  color: var(--muted);
+}
+.positioning li + li { margin-top: .7rem }
 .link {
   display: inline-block;
   font-weight: 600;
