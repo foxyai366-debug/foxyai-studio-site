@@ -7,12 +7,12 @@
     plumbing: {
       label: "Plumbing",
       business: "Rivet & Thistle Plumbing",
-      ask: "Ask about hours, pricing, or booking a visit."
+      ask: "Ask about hours, price, or an emergency."
     },
     hvac: {
       label: "HVAC",
       business: "Thimblewick Heating & Air",
-      ask: "Ask about hours, pricing, or booking a visit."
+      ask: "Ask about hours, price, or an emergency."
     }
   };
 
