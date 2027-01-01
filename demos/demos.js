@@ -26,9 +26,27 @@
   let widgetId = null;
   let pendingSlug = null;
   let callConnected = false;
+  let callLive = false;
 
   function cardFor(slug) {
     return slug ? document.getElementById(slug) : null;
+  }
+
+  function endButtonFor(slug) {
+    const card = cardFor(slug);
+    return card ? card.querySelector(".end-call") : null;
+  }
+
+  function hideEndCallButtons() {
+    grid.querySelectorAll(".end-call").forEach(function (button) {
+      button.hidden = true;
+    });
+  }
+
+  function showEndCall(slug) {
+    hideEndCallButtons();
+    const button = endButtonFor(slug);
+    if (button) button.hidden = false;
   }
 
   function setStatus(slug, text) {
@@ -38,6 +56,7 @@
     const live = card.querySelector(".call-live");
     if (live) live.hidden = false;
     if (statusEl) statusEl.textContent = text;
+    if (!callLive) hideEndCallButtons();
   }
 
   function formatLeft(ms) {
@@ -58,6 +77,7 @@
   }
 
   function startTimer(slug) {
+    stopTimer();
     const card = cardFor(slug);
     const timerEl = card && card.querySelector(".call-timer");
     endsAt = Date.now() + CALL_MS;
@@ -86,15 +106,26 @@
     });
   }
 
-  function showPostCall(slug, failed) {
+  function showPostCall(slug, failed, message) {
     hidePostCallPanels();
+    hideEndCallButtons();
     const card = cardFor(slug);
     if (!card) return;
     const live = card.querySelector(".call-live");
     const panel = card.querySelector(".post-call");
     const fail = panel && panel.querySelector(".fail-note");
+    const errorEl = panel && panel.querySelector(".call-error");
     if (live) live.hidden = true;
     if (fail) fail.hidden = !failed;
+    if (errorEl) {
+      if (failed && message) {
+        errorEl.hidden = false;
+        errorEl.textContent = message;
+      } else {
+        errorEl.hidden = true;
+        errorEl.textContent = "";
+      }
+    }
     if (panel) panel.hidden = false;
   }
 
@@ -109,7 +140,7 @@
     if (!card || card.dataset.bound === "1") return;
     const slug = card.id;
     const button = card.querySelector("button[data-agent]");
-    const endBtn = card.querySelector(".call-live .button");
+    const endBtn = card.querySelector(".end-call");
     if (button) {
       button.addEventListener("click", function () {
         beginCall(slug);
@@ -170,11 +201,15 @@
       endBtn.type = "button";
       endBtn.className = "button";
       endBtn.hidden = true;
+      endBtn.classList.add("end-call");
       endBtn.textContent = "End call";
       live.append(statusEl, timerEl, endBtn);
       const post = document.createElement("div");
       post.className = "post-call";
       post.hidden = true;
+      const errorEl = document.createElement("p");
+      errorEl.className = "call-error";
+      errorEl.hidden = true;
       const fail = document.createElement("p");
       fail.className = "fail-note";
       fail.hidden = true;
@@ -192,7 +227,7 @@
       more.className = "text-link";
       more.href = "/receptionist/";
       more.textContent = "See how the receptionist works";
-      post.append(fail, pilot, refund, more);
+      post.append(errorEl, fail, pilot, refund, more);
       card.append(label, name, ask, button, live, post);
       grid.append(card);
       bindCard(card);
@@ -222,12 +257,7 @@
     }
     client = new sdk.RetellWebClient();
     client.on("call_started", function () {
-      callConnected = true;
-      setStatus(activeSlug, "Call connected. Speak with Maren.");
-      const card = cardFor(activeSlug);
-      const endBtn = card && card.querySelector(".call-live .button");
-      if (endBtn) endBtn.hidden = false;
-      startTimer(activeSlug);
+      markCallLive(activeSlug);
     });
     client.on("call_ended", function () {
       finishCall("Call ended.");
@@ -235,9 +265,8 @@
     client.on("hangup", function () {
       finishCall("Call ended.");
     });
-    client.on("error", function (error) {
-      const message = typeof error === "string" ? error : (error && error.message) || "The call could not continue.";
-      finishCall(message);
+    client.on("error", function () {
+      finishCall(callConnected ? "Call ended." : "Something went wrong. Please try again.");
     });
     return client;
   }
@@ -250,16 +279,16 @@
 
   function messageForResponse(status, body) {
     const text = body && typeof body.message === "string" ? body.message : "";
-    if (status === 429) {
-      return "Demo call cap reached. " + (text || "Try again tomorrow, or email hello@foxyai.studio.");
+    if (status === 403 && /demo not approved\.?/i.test(text)) {
+      return "This demo isn't available right now.";
     }
-    if (status === 503) {
-      return text || "Our demo line is busy right now. Try again tomorrow, or email hello@foxyai.studio.";
+    if (status === 429 || /cap|limit reached|daily/i.test(text)) {
+      return "Demo limit reached for today. Try again tomorrow.";
     }
     if (status === 403) {
-      return text || "Verification failed. Refresh the page and try again.";
+      return "Please complete the check and try again.";
     }
-    return text || "Unable to start the demo.";
+    return "Something went wrong. Please try again.";
   }
 
   function resetTurnstile() {
@@ -283,21 +312,41 @@
         const slug = activeSlug || pendingSlug;
         if (!slug) return;
         pendingSlug = null;
-        setButtonsDisabled(false);
-        setStatus(slug, "Verification failed. Refresh the page and try again.");
+        activeSlug = slug;
+        callConnected = false;
+        callLive = false;
+        finishCall("Please complete the check and try again.");
       },
       "expired-callback": function () {
         const slug = activeSlug || pendingSlug;
-        if (slug) setStatus(slug, "Verification expired. Start the demo call again.");
+        if (!slug) return;
+        pendingSlug = null;
+        activeSlug = slug;
+        callConnected = false;
+        callLive = false;
+        finishCall("Please complete the check and try again.");
       }
     });
   }
 
+  function markCallLive(slug) {
+    if (!slug) return;
+    const alreadyLive = callLive && activeSlug === slug;
+    callConnected = true;
+    callLive = true;
+    activeSlug = slug;
+    setStatus(slug, "Call connected. Speak with Maren.");
+    showEndCall(slug);
+    if (!alreadyLive) startTimer(slug);
+  }
+
   function beginCall(slug) {
-    if (activeSlug) return;
+    if (callLive || activeSlug) return;
     hidePostCallPanels();
+    hideEndCallButtons();
     pendingSlug = slug;
     callConnected = false;
+    callLive = false;
     setButtonsDisabled(true);
     setStatus(slug, "Complete the verification check to start the call.");
     renderTurnstile();
@@ -312,6 +361,10 @@
 
   async function startWithToken(slug, token) {
     activeSlug = slug;
+    pendingSlug = null;
+    callConnected = false;
+    callLive = false;
+    hideEndCallButtons();
     setStatus(slug, "Starting the demo call…");
     try {
       const response = await fetch(API + "/api/web-call", {
@@ -338,13 +391,18 @@
       if (typeof retell.startAudioPlayback === "function") {
         await retell.startAudioPlayback();
       }
+      if (!callLive) markCallLive(slug);
     } catch (error) {
       resetTurnstile();
-      if (micDenied(error)) {
-        finishCall("Microphone access was denied. Allow the microphone and try again.");
+      if (callLive) {
+        showEndCall(slug);
         return;
       }
-      finishCall(error && error.message ? error.message : "Unable to start the demo.");
+      if (micDenied(error)) {
+        finishCall("Allow microphone access to try the demo.");
+        return;
+      }
+      finishCall(error && error.handled && error.message ? error.message : "Something went wrong. Please try again.");
     }
   }
 
@@ -352,13 +410,12 @@
     const slug = activeSlug || pendingSlug;
     const failed = !callConnected;
     stopTimer();
+    hideEndCallButtons();
     activeSlug = null;
     pendingSlug = null;
+    callLive = false;
     setButtonsDisabled(false);
-    if (slug) {
-      setStatus(slug, message);
-      showPostCall(slug, failed);
-    }
+    if (slug) showPostCall(slug, failed, message);
     resetTurnstile();
     callConnected = false;
   }
@@ -376,25 +433,44 @@
 
   window.__foxyDemoTest = {
     approved: APPROVED_DEMOS.slice(),
+    messageForResponse: messageForResponse,
+    simulateRetry: function (slug) {
+      hidePostCallPanels();
+      hideEndCallButtons();
+      pendingSlug = slug;
+      activeSlug = null;
+      callConnected = false;
+      callLive = false;
+      setButtonsDisabled(true);
+      setStatus(slug, "Complete the verification check to start the call.");
+    },
+    simulateConnected: function (slug) {
+      hidePostCallPanels();
+      pendingSlug = null;
+      markCallLive(slug);
+    },
     simulateEnd: function (slug) {
       hidePostCallPanels();
       activeSlug = slug;
       pendingSlug = null;
       callConnected = true;
+      callLive = true;
       finishCall("Call ended.");
     },
-    simulateFail: function (slug) {
+    simulateFail: function (slug, message) {
       hidePostCallPanels();
       activeSlug = slug;
       pendingSlug = null;
       callConnected = false;
-      finishCall("Unable to start the demo.");
+      callLive = false;
+      finishCall(message || "Something went wrong. Please try again.");
     },
     simulateHangup: function (slug) {
       hidePostCallPanels();
       activeSlug = slug;
       pendingSlug = null;
       callConnected = true;
+      callLive = true;
       endCall("Call ended.");
     }
   };
