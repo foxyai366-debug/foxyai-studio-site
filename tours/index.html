@@ -88,13 +88,16 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="/"><img src="/fox.svg" width="40" height="40" alt="">Foxy AI</a>
-    <nav aria-label="Main">
+    <details class="menu">
+    <summary aria-expanded="false">Menu</summary>
+    <nav id="site-nav" aria-label="Main">
       <a href="/">Services</a>
       <a href="/receptionist/">AI Receptionist</a>
       <a href="/reviews/">Reviews</a>
       <a href="/tours/">3D Tours</a>
       <a href="/contact/">Contact</a>
     </nav>
+  </details>
   </header>
   <main id="main">
     <section class="service-hero hero-split">
@@ -140,23 +143,23 @@
 
     <section class="section">
       <h2>How it works</h2>
-      <div class="steps">
-        <article class="card step">
-          <p class="num">01</p>
+      <ol class="step-rows">
+        <li>
+          <span class="step-num">1</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8h8v8H8z"/></svg>
-          <h3>Email us your gym name, town and rough size.</h3>
-        </article>
-        <article class="card step">
-          <p class="num">02</p>
+          <span>Email us your gym name, town and rough size.</span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-          <h3>We capture your gym in person during closed hours.</h3>
-        </article>
-        <article class="card step">
-          <p class="num">03</p>
+          <span>We capture your gym in person during closed hours.</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg>
-          <h3>Share your online 3D tour link with members.</h3>
-        </article>
-      </div>
+          <span>Share your online 3D tour link with members.</span>
+        </li>
+      </ol>
     </section>
 
     <section class="section">

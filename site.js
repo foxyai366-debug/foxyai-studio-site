@@ -1,4 +1,25 @@
 (() => {
+  const menu = document.querySelector(".menu");
+  const summary = menu && menu.querySelector("summary");
+  if (menu && summary) {
+    const mobile = window.matchMedia("(max-width: 640px)");
+    const syncMenu = () => {
+      if (!mobile.matches) menu.open = true;
+      summary.setAttribute("aria-expanded", menu.open ? "true" : "false");
+    };
+    summary.setAttribute("aria-controls", "site-nav");
+    menu.addEventListener("toggle", () => {
+      if (!mobile.matches && !menu.open) menu.open = true;
+      summary.setAttribute("aria-expanded", menu.open ? "true" : "false");
+    });
+    mobile.addEventListener("change", () => {
+      menu.open = !mobile.matches;
+      syncMenu();
+    });
+    menu.open = !mobile.matches;
+    syncMenu();
+  }
+
   const bar = document.querySelector(".sticky-cta");
   const heroBtn = document.querySelector("[data-hero-cta]");
   const end = document.querySelector("[data-cta-end]") || document.querySelector(".site-footer");

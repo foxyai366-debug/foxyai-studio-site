@@ -51,13 +51,16 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="/"><img src="/fox.svg" width="40" height="40" alt="">Foxy AI</a>
-    <nav aria-label="Main">
+    <details class="menu">
+    <summary aria-expanded="false">Menu</summary>
+    <nav id="site-nav" aria-label="Main">
       <a href="/">Services</a>
       <a href="/receptionist/">AI Receptionist</a>
       <a href="/reviews/">Reviews</a>
       <a href="/tours/">3D Tours</a>
       <a href="/contact/">Contact</a>
     </nav>
+  </details>
   </header>
   <main id="main">
     <section class="service-hero hero-split">
@@ -122,29 +125,23 @@
 
     <section class="section">
       <h2>How it works</h2>
-      <div class="steps">
-        <article class="card step">
-          <picture>
-            <source type="image/webp" srcset="/images/phone-counter-390.webp 390w, /images/phone-counter-780.webp 780w" sizes="(max-width: 48rem) 92vw, 22rem">
-            <img src="/images/phone-counter-780.webp" width="780" height="472" alt="A man sitting at a counter using a cell phone." loading="lazy">
-          </picture>
-          <h3>Pick a service</h3>
-        </article>
-        <article class="card step">
-          <picture>
-            <source type="image/webp" srcset="/images/electrician-390.webp 390w, /images/electrician-780.webp 780w" sizes="(max-width: 48rem) 92vw, 22rem">
-            <img src="/images/electrician-780.webp" width="780" height="1040" alt="A technician working on a circuit breaker panel." loading="lazy">
-          </picture>
-          <h3>We set it up</h3>
-        </article>
-        <article class="card step">
-          <picture>
-            <source type="image/webp" srcset="/images/roof-390.webp 390w, /images/roof-780.webp 780w" sizes="(max-width: 48rem) 92vw, 22rem">
-            <img src="/images/roof-780.webp" width="780" height="520" alt="A worker in a yellow hard hat on a building roof." loading="lazy">
-          </picture>
-          <h3>You get back to work.</h3>
-        </article>
-      </div>
+      <ol class="step-rows">
+        <li>
+          <span class="step-num">1</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>Pick a service</span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          <span>We set it up</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>You get back to work.</span>
+        </li>
+      </ol>
     </section>
 
     <section class="section">

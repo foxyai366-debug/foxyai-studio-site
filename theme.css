@@ -59,7 +59,48 @@ a:hover { text-decoration-thickness: .12em }
   margin-inline: auto;
   padding: 1rem 0 .6rem;
   border-bottom: 1px solid var(--line);
+  position: relative;
 }
+.menu { margin-left: auto; }
+.menu summary {
+  display: none;
+  list-style: none;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  min-width: var(--tap);
+  padding: 0 .9rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.menu summary::-webkit-details-marker { display: none; }
+.step-rows { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
+.step-rows li {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 72px;
+  max-height: 96px;
+  padding: .55rem .8rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  color: var(--ink);
+}
+.step-num {
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 700;
+}
+.step-rows .icon { width: 1.5rem; height: 1.5rem; }
 .brand {
   gap: .5rem;
   font: 700 1.45rem/1 var(--sans);
@@ -238,9 +279,30 @@ body.sticky-on { padding-bottom: calc(var(--sticky) + env(safe-area-inset-bottom
     border-top: 1px solid var(--line);
   }
   .sticky-cta .button { width: 100%; }
-  nav { width: 100%; }
   .hero-split { display: flex; flex-direction: column; }
   .hero-split .hero-media { order: 6; }
+}
+@media (max-width: 640px) {
+  .site-header { flex-wrap: nowrap; align-items: center; }
+  .menu { margin-left: auto; }
+  .menu summary { display: inline-flex; }
+  .menu nav {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + .35rem);
+    z-index: 18;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: .4rem .8rem .7rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+  }
+  .menu[open] nav { display: flex; }
+  .menu nav a { width: 100%; }
 }
 @media (min-width: 48rem) {
   .site-header { padding-block: 1.15rem }
