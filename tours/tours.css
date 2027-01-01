@@ -1,0 +1,12 @@
+.card.featured { border-color:var(--accent) }
+#included .note { margin-top:1.6rem }
+@media (max-width:40rem) {
+  body { font-size:max(16px, 1em) }
+  .label, .num, .price span, .note.small, .tier2, footer { font-size:16px }
+  a, .button, .link, .brand, nav a, footer a, .cta a {
+    min-height:44px;
+    min-width:44px;
+    display:inline-flex;
+    align-items:center;
+  }
+}
