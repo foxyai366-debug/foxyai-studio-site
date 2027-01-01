@@ -76,18 +76,26 @@ a:hover { text-decoration-thickness: .12em }
   cursor: pointer;
 }
 .menu summary::-webkit-details-marker { display: none; }
+.menu summary::after,
+.menu[open] summary::after { content: none; }
+.menu { padding: 0; border: 0; background: transparent; }
 .step-rows { list-style: none; padding: 0; margin: 0; display: grid; gap: .55rem; }
 .step-rows li {
   display: flex;
   align-items: center;
   gap: .75rem;
   min-height: 72px;
-  max-height: 96px;
   padding: .55rem .8rem;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: 1rem;
   color: var(--ink);
+}
+.trust-strip { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin-top: 1rem; }
+.trust-strip span { color: var(--ink); font-weight: 650; }
+.package-grid { display: grid; gap: 1rem; }
+@media (min-width: 48rem) {
+  .package-grid { grid-template-columns: 1fr 1fr; }
 }
 .step-num {
   width: 2rem;
