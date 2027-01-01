@@ -8,27 +8,27 @@
     plumbing: {
       label: "Plumbing",
       business: "Rivet & Thistle Plumbing",
-      ask: "Ask about hours, a sample drain-visit price, or what happens in an emergency."
+      ask: "Ask about hours, the drain-visit price, or what to do in an emergency."
     },
     hvac: {
       label: "HVAC",
       business: "Thimblewick Heating & Air",
-      ask: "Ask about hours, a sample system-check price, or what happens in an emergency."
+      ask: "Ask about hours, the system-check price, or what to do in an emergency."
     },
     "lawn-care": {
       label: "Lawn care",
       business: "Cloverbin Yard Care",
-      ask: "Ask about hours, a sample mow price, or what happens in an emergency."
+      ask: "Ask about hours, the mow price, or what to do in an emergency."
     },
     roofing: {
       label: "Roofing",
       business: "Gablefinch Roofing",
-      ask: "Ask about hours, a sample repair-visit price, or what happens in an emergency."
+      ask: "Ask about hours, whether the roof check is free, or what to do in an emergency."
     },
     electrical: {
       label: "Electrical",
       business: "Coppernest Electric",
-      ask: "Ask about hours, a sample service-call price, or what happens in an emergency."
+      ask: "Ask about hours, the service-call price, or what to do in an emergency."
     }
   };
 
