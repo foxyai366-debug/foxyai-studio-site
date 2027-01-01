@@ -22,7 +22,7 @@ Stock photos are generic scenes. They are not Foxy AI clients, Foxy AI work, or 
 | demo-maren.webp | Screenshot of the live `/demo/` Maren receptionist demo. | Captured from this site’s `/demo/` page. |
 | review-counter-sign | Printable Review Boost counter sign with a generic QR placeholder. | Foxy AI bonus kit page. |
 | review-staff-card | Printable After-Every-Job staff card, front and back. | Foxy AI bonus kit page. |
-| tours-sharing-pack | Tour Sharing Pack page with sharing instructions. | Foxy AI bonus kit page. |
+| tours-qr-sign | Printable front-desk sign with a QR placeholder for the gym tour. | Foxy AI bonus kit page. |
 | Example call-log and review-request kit | HTML mockups built from fictional data and labeled Example. | Created for this site. |
 
 ## Icons
