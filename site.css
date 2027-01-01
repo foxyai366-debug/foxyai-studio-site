@@ -43,4 +43,14 @@ h3 { font-size:1.35rem; margin:.5rem 0 .3rem }
 .positioning h2 { font-size:clamp(1.35rem,3.2vw,2rem); max-width:42rem; letter-spacing:-.03em }
 .positioning ul { margin:1rem 0 0; padding-left:1.15rem; max-width:62ch; color:var(--muted) }
 .positioning li + li { margin-top:.7rem }
-@media (max-width:40rem) { .hero { padding-top:3rem } header { padding:1rem 0 } }
+@media (max-width:40rem) {
+  .hero { padding-top:3rem }
+  header { padding:1rem 0 }
+  .label, .num, .price span { font-size:16px }
+  nav a, .button, .link, .cta a, footer a, .brand {
+    min-height:44px;
+    min-width:44px;
+    display:inline-flex;
+    align-items:center;
+  }
+}
