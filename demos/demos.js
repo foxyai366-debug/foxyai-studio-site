@@ -2,41 +2,21 @@
   const API = "https://foxy-demos.foxyai366.workers.dev";
   const SITE_KEY = "0x4AAAAAAHM2QUOMRA_-DiAh";
   const CALL_MS = 3 * 60 * 1000;
-  const FALLBACK = ["plumbing", "hvac", "lawn-care", "roofing", "electrical"];
-  const ALLOWED = new Set(FALLBACK);
+  const APPROVED_DEMOS = ["plumbing", "hvac"];
   const DEMOS = {
     plumbing: {
       label: "Plumbing",
       business: "Rivet & Thistle Plumbing",
-      ask: "Ask about hours, the drain-visit price, or what to do in an emergency."
+      ask: "Ask about hours, price, or an emergency."
     },
     hvac: {
       label: "HVAC",
       business: "Thimblewick Heating & Air",
-      ask: "Ask about hours, the system-check price, or what to do in an emergency."
-    },
-    "lawn-care": {
-      label: "Lawn care",
-      business: "Cloverbin Yard Care",
-      ask: "Ask about hours, the mow price, or what to do in an emergency."
-    },
-    roofing: {
-      label: "Roofing",
-      business: "Gablefinch Roofing",
-      ask: "Ask about hours, whether the roof check is free, or what to do in an emergency."
-    },
-    electrical: {
-      label: "Electrical",
-      business: "Coppernest Electric",
-      ask: "Ask about hours, the service-call price, or what to do in an emergency."
+      ask: "Ask about hours, price, or an emergency."
     }
   };
 
   const grid = document.getElementById("demo-grid");
-  const statusEl = document.getElementById("call-status");
-  const timerEl = document.getElementById("call-timer");
-  const endBtn = document.getElementById("end-call");
-  const panel = document.getElementById("call-panel");
   const turnstileBox = document.getElementById("turnstile-box");
 
   let client = null;
@@ -45,10 +25,38 @@
   let endsAt = 0;
   let widgetId = null;
   let pendingSlug = null;
+  let callConnected = false;
+  let callLive = false;
 
-  function setStatus(text) {
-    panel.hidden = false;
-    statusEl.textContent = text;
+  function cardFor(slug) {
+    return slug ? document.getElementById(slug) : null;
+  }
+
+  function endButtonFor(slug) {
+    const card = cardFor(slug);
+    return card ? card.querySelector(".end-call") : null;
+  }
+
+  function hideEndCallButtons() {
+    grid.querySelectorAll(".end-call").forEach(function (button) {
+      button.hidden = true;
+    });
+  }
+
+  function showEndCall(slug) {
+    hideEndCallButtons();
+    const button = endButtonFor(slug);
+    if (button) button.hidden = false;
+  }
+
+  function setStatus(slug, text) {
+    const card = cardFor(slug);
+    if (!card) return;
+    const statusEl = card.querySelector(".call-status");
+    const live = card.querySelector(".call-live");
+    if (live) live.hidden = false;
+    if (statusEl) statusEl.textContent = text;
+    if (!callLive) hideEndCallButtons();
   }
 
   function formatLeft(ms) {
@@ -63,16 +71,23 @@
       clearInterval(timerId);
       timerId = null;
     }
-    timerEl.hidden = true;
+    grid.querySelectorAll(".call-timer").forEach(function (timerEl) {
+      timerEl.hidden = true;
+    });
   }
 
-  function startTimer() {
+  function startTimer(slug) {
+    stopTimer();
+    const card = cardFor(slug);
+    const timerEl = card && card.querySelector(".call-timer");
     endsAt = Date.now() + CALL_MS;
-    timerEl.hidden = false;
-    timerEl.textContent = formatLeft(CALL_MS);
+    if (timerEl) {
+      timerEl.hidden = false;
+      timerEl.textContent = formatLeft(CALL_MS);
+    }
     timerId = setInterval(function () {
       const left = endsAt - Date.now();
-      timerEl.textContent = formatLeft(left);
+      if (timerEl) timerEl.textContent = formatLeft(left);
       if (left <= 0) endCall("The 3-minute demo cap ended the call.");
     }, 250);
   }
@@ -83,18 +98,86 @@
     });
   }
 
+  function hidePostCallPanels() {
+    grid.querySelectorAll(".post-call").forEach(function (panel) {
+      panel.hidden = true;
+      const fail = panel.querySelector(".fail-note");
+      if (fail) fail.hidden = true;
+    });
+  }
+
+  function showPostCall(slug, failed, message) {
+    hidePostCallPanels();
+    hideEndCallButtons();
+    const card = cardFor(slug);
+    if (!card) return;
+    const live = card.querySelector(".call-live");
+    const panel = card.querySelector(".post-call");
+    const fail = panel && panel.querySelector(".fail-note");
+    const errorEl = panel && panel.querySelector(".call-error");
+    if (live) live.hidden = true;
+    if (fail) fail.hidden = !failed;
+    if (errorEl) {
+      if (failed && message) {
+        errorEl.hidden = false;
+        errorEl.textContent = message;
+      } else {
+        errorEl.hidden = true;
+        errorEl.textContent = "";
+      }
+    }
+    if (panel) panel.hidden = false;
+  }
+
+  function approvedFromWorker(agents) {
+    const offered = new Set(Array.isArray(agents) ? agents : []);
+    return APPROVED_DEMOS.filter(function (slug) {
+      return offered.has(slug) && DEMOS[slug];
+    });
+  }
+
+  function bindCard(card) {
+    if (!card || card.dataset.bound === "1") return;
+    const slug = card.id;
+    const button = card.querySelector("button[data-agent]");
+    const endBtn = card.querySelector(".end-call");
+    if (button) {
+      button.addEventListener("click", function () {
+        beginCall(slug);
+      });
+    }
+    if (endBtn) {
+      endBtn.addEventListener("click", function () {
+        endCall("Call ended.");
+      });
+    }
+    card.dataset.bound = "1";
+  }
+
+  function currentSlugs() {
+    return Array.prototype.map.call(grid.querySelectorAll("article.card"), function (card) {
+      return card.id;
+    });
+  }
+
   function renderTiles(slugs) {
+    const approved = slugs.filter(function (slug) {
+      return APPROVED_DEMOS.indexOf(slug) !== -1 && DEMOS[slug];
+    });
+    if (currentSlugs().join() === approved.join() && approved.length) {
+      grid.querySelectorAll("article.card").forEach(bindCard);
+      return;
+    }
     grid.replaceChildren();
-    slugs.forEach(function (slug) {
+    approved.forEach(function (slug) {
       const demo = DEMOS[slug];
-      if (!demo) return;
       const card = document.createElement("article");
       card.className = "card";
       card.id = slug;
       const label = document.createElement("p");
       label.className = "num";
       label.textContent = demo.label;
-      const name = document.createElement("h3");
+      const name = document.createElement("h2");
       name.textContent = demo.business;
       const ask = document.createElement("p");
       ask.className = "ask";
@@ -103,12 +186,51 @@
       button.type = "button";
       button.className = "button";
       button.dataset.agent = slug;
-      button.textContent = "Start demo call";
-      button.addEventListener("click", function () {
-        beginCall(slug);
-      });
-      card.append(label, name, ask, button);
+      button.textContent = "Try it";
+      const live = document.createElement("div");
+      live.className = "call-live";
+      live.hidden = true;
+      const statusEl = document.createElement("p");
+      statusEl.className = "call-status";
+      statusEl.setAttribute("role", "status");
+      const timerEl = document.createElement("p");
+      timerEl.className = "call-timer";
+      timerEl.hidden = true;
+      timerEl.textContent = "3:00 left";
+      const endBtn = document.createElement("button");
+      endBtn.type = "button";
+      endBtn.className = "button";
+      endBtn.hidden = true;
+      endBtn.classList.add("end-call");
+      endBtn.textContent = "End call";
+      live.append(statusEl, timerEl, endBtn);
+      const post = document.createElement("div");
+      post.className = "post-call";
+      post.hidden = true;
+      const errorEl = document.createElement("p");
+      errorEl.className = "call-error";
+      errorEl.hidden = true;
+      const fail = document.createElement("p");
+      fail.className = "fail-note";
+      fail.hidden = true;
+      fail.textContent = "Call didn't connect? Try again.";
+      const pilot = document.createElement("a");
+      pilot.className = "button";
+      pilot.href = "https://square.link/u/195npmyQ";
+      pilot.target = "_blank";
+      pilot.rel = "noopener noreferrer";
+      pilot.textContent = "Start my $249 pilot";
+      const refund = document.createElement("p");
+      refund.className = "refund";
+      refund.textContent = "Full refund if you ask within the first 7 days after go-live.";
+      const more = document.createElement("a");
+      more.className = "text-link";
+      more.href = "/receptionist/";
+      more.textContent = "See how the receptionist works";
+      post.append(errorEl, fail, pilot, refund, more);
+      card.append(label, name, ask, button, live, post);
       grid.append(card);
+      bindCard(card);
     });
   }
 
@@ -117,12 +239,10 @@
       const response = await fetch(API + "/api/demo-agents");
       if (!response.ok) throw new Error("agents unavailable");
       const data = await response.json();
-      const slugs = Array.isArray(data.agents)
-        ? data.agents.filter(function (slug) { return ALLOWED.has(slug); })
-        : [];
-      renderTiles(slugs.length ? slugs : FALLBACK);
+      const slugs = approvedFromWorker(data.agents);
+      renderTiles(slugs.length ? slugs : APPROVED_DEMOS);
     } catch (error) {
-      renderTiles(FALLBACK);
+      renderTiles(APPROVED_DEMOS);
     }
   }
 
@@ -137,16 +257,16 @@
     }
     client = new sdk.RetellWebClient();
     client.on("call_started", function () {
-      setStatus("Call connected. Speak with Maren.");
-      endBtn.hidden = false;
-      startTimer();
+      markCallLive(activeSlug);
     });
     client.on("call_ended", function () {
       finishCall("Call ended.");
     });
-    client.on("error", function (error) {
-      const message = typeof error === "string" ? error : (error && error.message) || "The call could not continue.";
-      finishCall(message);
+    client.on("hangup", function () {
+      finishCall("Call ended.");
+    });
+    client.on("error", function () {
+      finishCall(callConnected ? "Call ended." : "Something went wrong. Please try again.");
     });
     return client;
   }
@@ -159,16 +279,16 @@
 
   function messageForResponse(status, body) {
     const text = body && typeof body.message === "string" ? body.message : "";
-    if (status === 429) {
-      return "Demo call cap reached. " + (text || "Try again tomorrow, or email hello@foxyai.studio.");
+    if (status === 403 && /demo not approved\.?/i.test(text)) {
+      return "This demo isn't available right now.";
     }
-    if (status === 503) {
-      return text || "Our demo line is busy right now. Try again tomorrow, or email hello@foxyai.studio.";
+    if (status === 429 || /cap|limit reached|daily/i.test(text)) {
+      return "Demo limit reached for today. Try again tomorrow.";
     }
     if (status === 403) {
-      return text || "Verification failed. Refresh the page and try again.";
+      return "Please complete the check and try again.";
     }
-    return text || "Unable to start the demo.";
+    return "Something went wrong. Please try again.";
   }
 
   function resetTurnstile() {
@@ -189,22 +309,46 @@
         }
       },
       "error-callback": function () {
-        if (!pendingSlug && !activeSlug) return;
+        const slug = activeSlug || pendingSlug;
+        if (!slug) return;
         pendingSlug = null;
-        setButtonsDisabled(false);
-        setStatus("Verification failed. Refresh the page and try again.");
+        activeSlug = slug;
+        callConnected = false;
+        callLive = false;
+        finishCall("Please complete the check and try again.");
       },
       "expired-callback": function () {
-        setStatus("Verification expired. Start the demo call again.");
+        const slug = activeSlug || pendingSlug;
+        if (!slug) return;
+        pendingSlug = null;
+        activeSlug = slug;
+        callConnected = false;
+        callLive = false;
+        finishCall("Please complete the check and try again.");
       }
     });
   }
 
+  function markCallLive(slug) {
+    if (!slug) return;
+    const alreadyLive = callLive && activeSlug === slug;
+    callConnected = true;
+    callLive = true;
+    activeSlug = slug;
+    setStatus(slug, "Call connected. Speak with Maren.");
+    showEndCall(slug);
+    if (!alreadyLive) startTimer(slug);
+  }
+
   function beginCall(slug) {
-    if (activeSlug) return;
+    if (callLive || activeSlug) return;
+    hidePostCallPanels();
+    hideEndCallButtons();
     pendingSlug = slug;
+    callConnected = false;
+    callLive = false;
     setButtonsDisabled(true);
-    setStatus("Complete the verification check to start the call.");
+    setStatus(slug, "Complete the verification check to start the call.");
     renderTurnstile();
     if (window.turnstile && widgetId !== null) {
       const existing = window.turnstile.getResponse(widgetId);
@@ -217,7 +361,11 @@
 
   async function startWithToken(slug, token) {
     activeSlug = slug;
-    setStatus("Starting the demo call…");
+    pendingSlug = null;
+    callConnected = false;
+    callLive = false;
+    hideEndCallButtons();
+    setStatus(slug, "Starting the demo call…");
     try {
       const response = await fetch(API + "/api/web-call", {
         method: "POST",
@@ -243,24 +391,33 @@
       if (typeof retell.startAudioPlayback === "function") {
         await retell.startAudioPlayback();
       }
+      if (!callLive) markCallLive(slug);
     } catch (error) {
       resetTurnstile();
-      if (micDenied(error)) {
-        finishCall("Microphone access was denied. Allow the microphone and try again.");
+      if (callLive) {
+        showEndCall(slug);
         return;
       }
-      finishCall(error && error.message ? error.message : "Unable to start the demo.");
+      if (micDenied(error)) {
+        finishCall("Allow microphone access to try the demo.");
+        return;
+      }
+      finishCall(error && error.handled && error.message ? error.message : "Something went wrong. Please try again.");
     }
   }
 
   function finishCall(message) {
+    const slug = activeSlug || pendingSlug;
+    const failed = !callConnected;
     stopTimer();
+    hideEndCallButtons();
     activeSlug = null;
     pendingSlug = null;
-    endBtn.hidden = true;
+    callLive = false;
     setButtonsDisabled(false);
-    setStatus(message);
+    if (slug) showPostCall(slug, failed, message);
     resetTurnstile();
+    callConnected = false;
   }
 
   function endCall(message) {
@@ -270,14 +427,54 @@
     finishCall(message || "Call ended.");
   }
 
-  endBtn.addEventListener("click", function () {
-    endCall("Call ended.");
-  });
-
   window.addEventListener("load", function () {
     renderTurnstile();
   });
 
-  renderTiles(FALLBACK);
+  window.__foxyDemoTest = {
+    approved: APPROVED_DEMOS.slice(),
+    messageForResponse: messageForResponse,
+    simulateRetry: function (slug) {
+      hidePostCallPanels();
+      hideEndCallButtons();
+      pendingSlug = slug;
+      activeSlug = null;
+      callConnected = false;
+      callLive = false;
+      setButtonsDisabled(true);
+      setStatus(slug, "Complete the verification check to start the call.");
+    },
+    simulateConnected: function (slug) {
+      hidePostCallPanels();
+      pendingSlug = null;
+      markCallLive(slug);
+    },
+    simulateEnd: function (slug) {
+      hidePostCallPanels();
+      activeSlug = slug;
+      pendingSlug = null;
+      callConnected = true;
+      callLive = true;
+      finishCall("Call ended.");
+    },
+    simulateFail: function (slug, message) {
+      hidePostCallPanels();
+      activeSlug = slug;
+      pendingSlug = null;
+      callConnected = false;
+      callLive = false;
+      finishCall(message || "Something went wrong. Please try again.");
+    },
+    simulateHangup: function (slug) {
+      hidePostCallPanels();
+      activeSlug = slug;
+      pendingSlug = null;
+      callConnected = true;
+      callLive = true;
+      endCall("Call ended.");
+    }
+  };
+
+  renderTiles(APPROVED_DEMOS);
   loadAgents();
 })();

@@ -2,13 +2,19 @@
 .menu { padding: 0; border: 0; background: transparent; }
 .menu summary::after,
 .menu[open] summary::after { content: none; }
-.hero { padding-block: 2.2rem 1rem; }
-.lede { max-width: 42rem; }
+.service-hero { padding-block: 2.2rem 1rem; }
+.service-hero h1 { max-width: 16ch; }
+.subline { max-width: 42rem; }
+.disclosure {
+  margin-top: .7rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+#demo-cards { padding-block: 1rem 2rem; }
 #demo-grid.grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
   gap: 1rem;
-  margin-top: 1.2rem;
 }
 .card .num {
   margin: 0;
@@ -18,25 +24,29 @@
   text-transform: uppercase;
   color: var(--ink);
 }
-.card h3 { margin: .45rem 0 .3rem; }
-.turnstile-box { margin-top: 1.5rem; min-height: 70px; }
-.call-panel {
-  margin-top: 1.5rem;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  padding: 1.2rem 1.4rem;
-}
+.card h2 { margin: .45rem 0 .3rem; font-size: 1.35rem; }
+.card .ask { color: var(--muted); margin: .4rem 0 1rem; }
+.turnstile-box { margin-top: 1.5rem; min-height: 78px; }
+.call-live { margin-top: 1rem; }
 .call-status { margin: 0; color: var(--ink); }
 .call-timer { margin: .6rem 0 0; font-size: 1.4rem; font-weight: 700; color: var(--ink); }
-.call-panel .button { margin-top: 1rem; }
-.card .ask { color: var(--muted); margin: .4rem 0 1rem; }
+.call-live .button { margin-top: 1rem; }
+.post-call {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: .7rem;
+}
+.post-call .refund { margin: 0; color: var(--ink); }
+.post-call .fail-note,
+.post-call .call-error { margin: 0; color: var(--ink); font-weight: 700; }
 button.button { border: 0; cursor: pointer; font: inherit; }
 button.button:disabled { opacity: .55; cursor: not-allowed; }
 @media (max-width: 40rem) {
-  button.button, .call-panel .button {
+  button.button, .post-call .button, .actions .button {
     min-height: 44px;
     min-width: 44px;
   }
-  .call-status, .ask { font-size: 16px; }
+  .call-status, .ask, .refund, .fail-note, .call-error, .disclosure { font-size: 16px; }
 }
