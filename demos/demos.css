@@ -1,4 +1,7 @@
 [hidden] { display: none !important; }
+.menu { padding: 0; border: 0; background: transparent; }
+.menu summary::after,
+.menu[open] summary::after { content: none; }
 .hero { padding-block: 2.2rem 1rem; }
 .lede { max-width: 42rem; }
 #demo-grid.grid {

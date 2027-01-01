@@ -114,8 +114,8 @@
     ]);
     screen("payment", "The pilot button opens Square checkout. Enter payment details only on Square. Your choices here are part of a scripted demo.");
     screen("privacy", "This scripted demo uses no microphone or phone line. Your choices stay on this page. Restart clears them.");
-    screen("visit", "We work remotely. For a virtual tour, we can finish a scan you provide.");
-    screen("flight", "We work remotely. We can edit drone footage you have the rights to use. We don’t fly or film on location.");
+    screen("visit", "Most of our work is remote. We capture gym tours in person within about 90 minutes of Springfield, Missouri, and we can finish a scan you provide.");
+    screen("flight", "We work remotely. We can edit drone footage you have the rights to use. We don't offer drone work right now.");
     screen("physical", "Yes. Physical 3D printing and shipping is quoted case by case. Send your STL file and we will check it and reply with a firm quote.");
 
     // Notes are constructed from the final choice only. Earlier guesses and
