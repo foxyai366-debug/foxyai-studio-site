@@ -1,6 +1,2 @@
-.tour { margin: 1.6rem 0 0; }
-.tour iframe { display:block; width:100%; aspect-ratio:16/9; min-height:22rem; border:1px solid var(--line); border-radius:1rem; background:#000 }
-.tour figcaption { margin-top:.7rem; color:var(--muted); font-size:.95rem }
 .card.featured { border-color:var(--accent) }
-.launch { margin:.2rem 0 1rem; padding:.7rem .9rem; background:#2a2630; border-radius:.5rem; color:var(--text) }
 #included .note { margin-top:1.6rem }
