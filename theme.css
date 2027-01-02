@@ -152,6 +152,8 @@ nav a:hover, .text-link:hover { text-decoration: underline }
   font-size: 1rem;
 }
 .site-footer span { color: var(--muted) }
+.call-line { margin-top: .85rem; color: var(--ink); font-weight: 650; }
+.call-line a { color: var(--ink); }
 main { width: var(--wrap); margin-inline: auto }
 .hero, .section { padding-block: var(--space) }
 .label {
